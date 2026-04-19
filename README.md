@@ -90,3 +90,4 @@ src/
 │   └── resume.pdf
 └── styles.css            # Tailwind + theme vars + layout helpers
 ```
+
