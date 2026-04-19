@@ -1,0 +1,50 @@
+{
+  "sectionNumber": "02",
+  "sectionLabel": "Projects",
+  "headlineLine1": "Selected",
+  "headlineLine2": "Work",
+  "filters": [
+    { "key": "all",    "label": "All" },
+    { "key": "csharp", "label": "C# / .NET" },
+    { "key": "angular","label": "Angular" }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "title": "CLI Custom Tools Framework",
+      "category": "csharp",
+      "description": "A fully modular C# command-line system for building custom tools that chain commands to perform complex tasks. Tools and commands are pluggable, composable, and customizable \u2014 letting the team build automation workflows without spinning up new projects each time.",
+      "image": "assets/images/projects/cli-tools.png",
+      "tech": ["C#", ".NET", "CLI", "Modular Design"],
+      "github": "TODO: https://github.com/ahmadradwan/...",
+      "demo": "#",
+      "accent": "#00d4aa"
+    },
+    {
+      "id": 2,
+      "title": "Chess Game Engine",
+      "category": "angular",
+      "description": "Full chess game engine written end-to-end in C# with an Angular front end. Implements move generation, legal-move validation, and game-state management on the back end with a clean, responsive board UI on the front.",
+      "image": "assets/images/projects/chess.png",
+      "tech": ["C#", "Angular", "TypeScript", "Game Logic"],
+      "github": "TODO: https://github.com/ahmadradwan/...",
+      "demo": "#",
+      "accent": "#0091ff"
+    },
+    {
+      "id": 3,
+      "title": "OneDrive App Automation",
+      "category": "csharp",
+      "description": "Automation tool that installs, uninstalls, updates, and collects file hashes for applications through OneDrive \u2014 used by the Application team to accelerate onboarding and keep application definitions current.",
+      "image": "assets/images/projects/onedrive-automation.png",
+      "tech": ["C#", "PowerShell", "OneDrive API", "Automation"],
+      "github": "TODO: https://github.com/ahmadradwan/...",
+      "demo": "#",
+      "accent": "#ff6b35"
+    }
+  ],
+  "githubCta": {
+    "label": "View all on GitHub",
+    "href": "TODO: https://github.com/ahmadradwan"
+  }
+}

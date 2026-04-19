@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="theme-toggle"
+  [class.is-dark]="theme.isDark()"
+  [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+  [title]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+  (click)="onToggle()">
+  <i class="fa-solid fa-sun icon icon-sun"></i>
+  <i class="fa-solid fa-moon icon icon-moon"></i>
+  <span class="thumb"></span>
+</button>

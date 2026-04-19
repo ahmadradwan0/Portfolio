@@ -1,0 +1,138 @@
+.experience {
+  padding: 120px 0;
+  background: var(--bg2);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 64px;
+  line-height: 1.1;
+}
+.heading-dim {
+  color: var(--text3);
+}
+
+.timeline-wrap {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--border);
+}
+
+.job-row {
+  position: relative;
+  margin-bottom: 52px;
+}
+.job-row:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--job-accent, var(--accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--job-accent, var(--accent)) 60%, transparent);
+  border: 2px solid var(--bg2);
+}
+
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  transition: border-color 0.2s;
+}
+.job-card:hover {
+  border-color: color-mix(in srgb, var(--job-accent, var(--accent)) 50%, transparent);
+}
+
+.job-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.job-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.job-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.job-company {
+  font-size: 14px;
+  color: var(--job-accent, var(--accent));
+  font-weight: 500;
+}
+.job-location {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.job-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.job-type {
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--job-accent, var(--accent)) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--job-accent, var(--accent)) 30%, transparent);
+  color: var(--job-accent, var(--accent));
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.job-period {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.job-bullets {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.job-bullets li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text3);
+  line-height: 1.65;
+}
+.bullet-marker {
+  color: var(--job-accent, var(--accent));
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 12px;
+}

@@ -1,0 +1,136 @@
+<section id="contact" class="contact s-section">
+  <div class="s-inner">
+    <app-section-header
+      [number]="data().sectionNumber"
+      [label]="data().sectionLabel"
+      accent="accent" />
+
+    <div class="contact-grid">
+      <!-- LEFT: headline + contact items -->
+      <div class="contact-left" appScrollReveal>
+        <h2 class="heading">
+          @for (line of data().headline; track $index) {
+            <span
+              class="heading-line"
+              [class.heading-accent]="$index === data().headlineAccentIndex">
+              {{ line }}
+            </span>
+          }
+        </h2>
+
+        <p class="description">{{ data().description }}</p>
+
+        <div class="contact-items">
+          @for (item of data().items; track item.label) {
+            <div class="contact-item">
+              <div
+                class="contact-icon"
+                [style.color]="'var(--' + item.color + ')'"
+                [style.background]="'color-mix(in srgb, var(--' + item.color + ') 12%, transparent)'"
+                [style.borderColor]="'color-mix(in srgb, var(--' + item.color + ') 25%, transparent)'">
+                <i [class]="'fa-' + item.iconStyle + ' fa-' + item.icon"></i>
+              </div>
+              <div class="contact-info">
+                <div class="contact-label">{{ item.label }}</div>
+                <div class="contact-value">{{ item.value }}</div>
+              </div>
+              @if (item.action !== 'none') {
+                <button
+                  type="button"
+                  class="contact-action"
+                  [style.color]="'var(--' + item.color + ')'"
+                  [style.borderColor]="'color-mix(in srgb, var(--' + item.color + ') 30%, transparent)'"
+                  (click)="onItemAction(item)">
+                  @if (item.action === 'copy' && copiedItemKey() === item.label) {
+                    {{ data().copiedLabel }}
+                  } @else if (item.action === 'copy') {
+                    Copy
+                  } @else {
+                    Open
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="contact-right" appScrollReveal [delay]="150">
+        <h3 class="form-title">{{ data().formTitle }}</h3>
+
+        @if (submitState() === 'success') {
+          <div class="form-success">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="success-title">Message sent!</div>
+            <p class="success-msg">Thanks for reaching out &mdash; I'll reply within 24 hours.</p>
+            <button type="button" class="success-btn" (click)="resetForm()">Send another</button>
+          </div>
+        } @else {
+          <form
+            class="contact-form"
+            (submit)="onFormSubmit($event)"
+            novalidate>
+            <div class="form-row">
+              @for (f of data().formFields; track f.name) {
+                @if (f.type !== 'textarea' && f.half) {
+                  <div class="form-field form-field-half">
+                    <label [attr.for]="f.name">{{ f.label }}</label>
+                    <input
+                      [id]="f.name"
+                      [name]="f.name"
+                      [type]="f.type"
+                      [placeholder]="f.placeholder"
+                      required />
+                  </div>
+                }
+              }
+            </div>
+
+            @for (f of data().formFields; track f.name) {
+              @if (f.type !== 'textarea' && !f.half) {
+                <div class="form-field">
+                  <label [attr.for]="f.name">{{ f.label }}</label>
+                  <input
+                    [id]="f.name"
+                    [name]="f.name"
+                    [type]="f.type"
+                    [placeholder]="f.placeholder"
+                    required />
+                </div>
+              } @else if (f.type === 'textarea') {
+                <div class="form-field">
+                  <label [attr.for]="f.name">{{ f.label }}</label>
+                  <textarea
+                    [id]="f.name"
+                    [name]="f.name"
+                    [rows]="f.rows || 5"
+                    [placeholder]="f.placeholder"
+                    required></textarea>
+                </div>
+              }
+            }
+
+            @if (submitState() === 'error') {
+              <div class="form-error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>{{ errorMessage() }}</span>
+              </div>
+            }
+
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="submitState() === 'submitting'">
+              @if (submitState() === 'submitting') {
+                <i class="fa-solid fa-spinner fa-spin"></i>&nbsp;Sending&hellip;
+              } @else {
+                {{ data().submitLabel }}
+              }
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+{
+  "sectionNumber": "04",
+  "sectionLabel": "Experience",
+  "headlineLine1": "Where I've",
+  "headlineLine2": "Worked",
+  "jobs": [
+    {
+      "title": "Full Stack Developer",
+      "company": "ThreatLocker",
+      "location": "Orlando, FL",
+      "period": "TODO: start date \u2014 Present",
+      "type": "Full-time",
+      "accent": "#00d4aa",
+      "bullets": [
+        "Build and maintain the internal enterprise security portal \u2014 a multi-tenant, multi-organization platform used for computer management, policy enforcement, and audit logging across thousands of organizations.",
+        "Develop features end-to-end: C# / ASP.NET Core APIs with repository pattern, SQL Server stored procedures, Elasticsearch queries, and Angular + TypeScript front-end using signals and OnPush change detection.",
+        "Design and optimize SQL Server stored procedures, TVPs, and Elasticsearch search / aggregation pipelines for high-volume audit and telemetry data.",
+        "Build console applications and REST APIs that support internal tooling, integrations (Okta, Azure AD), and automation workflows.",
+        "Follow strict codebase conventions \u2014 thin controllers, dependency injection, modern C# idioms, most-restrictive access modifiers \u2014 and apply them to new features and legacy refactors."
+      ]
+    },
+    {
+      "title": "Application Technician",
+      "company": "ThreatLocker",
+      "location": "Orlando, FL",
+      "period": "TODO: start \u2014 end",
+      "type": "Full-time",
+      "accent": "#0091ff",
+      "bullets": [
+        "Tested and installed applications on managed endpoints to collect file hashes used for building application definitions in the ThreatLocker zero-trust platform.",
+        "Cleaned and validated application sets, then packaged them into reusable built-ins consumed by customers to allow-list trusted software at scale.",
+        "Operated across leading remote management tooling \u2014 ManageEngine Remote Access Plus, TeamViewer Tensor, Atera, Datto RMM, and NinjaOne \u2014 for centralized endpoint control, remote install, and monitoring.",
+        "Troubleshot Windows, macOS, and network issues during application onboarding, documenting edge cases that informed downstream product work.",
+        "Built an internal OneDrive-based automation to install, uninstall, update, and hash applications \u2014 later adopted by the Application team to shorten onboarding time."
+      ]
+    }
+  ]
+}

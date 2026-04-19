@@ -1,0 +1,79 @@
+<section id="main" class="hero s-section">
+  <!-- Grid backdrop + glow blobs -->
+  <div class="grid-bg"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="s-inner hero-grid">
+    <!-- LEFT: text -->
+    <div class="hero-text">
+      <div class="badge-pill" appScrollReveal>
+        <span class="dot"></span>
+        <span>{{ hero().availabilityBadge }}</span>
+      </div>
+
+      <h1 class="name" appScrollReveal [delay]="100">
+        <span class="name-line">{{ profile().firstName }}</span>
+        <span class="name-line name-line-2">{{ profile().lastName }}</span>
+      </h1>
+
+      <div class="typewriter" appScrollReveal [delay]="200">
+        <span class="typewriter-text">{{ typed() }}</span>
+        <span class="cursor"></span>
+      </div>
+
+      <p class="bio" appScrollReveal [delay]="300">{{ hero().bio }}</p>
+
+      <div class="ctas" appScrollReveal [delay]="400">
+        <a
+          class="cta-primary"
+          [href]="hero().primaryCta.href"
+          (click)="onPrimaryCtaClick($event)">
+          {{ hero().primaryCta.label }}
+        </a>
+        <a
+          class="cta-secondary"
+          [href]="hero().secondaryCta.href"
+          [attr.download]="hero().secondaryCta.download ? '' : null">
+          {{ hero().secondaryCta.label }}
+        </a>
+      </div>
+
+      <div class="socials" appScrollReveal [delay]="500">
+        @for (s of socials(); track s.key) {
+          <a class="social" [href]="s.href" target="_blank" rel="noopener noreferrer">
+            <i [class]="'fa-' + s.iconStyle + ' fa-' + s.icon"></i>
+            <span>{{ s.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT: photo -->
+    <div class="hero-photo" appScrollReveal [delay]="300">
+      <div class="photo-ring"></div>
+      <div class="photo-frame">
+        <img [src]="profile().photo" [alt]="profile().name" onerror="this.style.display='none'">
+        <div class="photo-fade"></div>
+      </div>
+
+      <div class="float-badge float-open">
+        <span class="dot"></span>
+        <div>
+          <div class="float-title">{{ hero().openToWork.title }}</div>
+          <div class="float-sub">{{ hero().openToWork.subtitle }}</div>
+        </div>
+      </div>
+
+      <div class="float-badge float-exp">
+        <div class="exp-value">{{ hero().experienceBadge.value }}</div>
+        <div class="exp-label">{{ hero().experienceBadge.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#projects" (click)="onScrollHintClick($event)">
+    <span>{{ hero().scrollHint }}</span>
+    <i class="fa-solid fa-arrow-down"></i>
+  </a>
+</section>

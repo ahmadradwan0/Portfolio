@@ -1,0 +1,72 @@
+<section id="projects" class="projects s-section">
+  <div class="s-inner">
+    <div appScrollReveal>
+      <app-section-header
+        [number]="data().sectionNumber"
+        [label]="data().sectionLabel"
+        accent="accent" />
+
+      <h2 class="heading">
+        {{ data().headlineLine1 }}<br />
+        <span class="heading-dim">{{ data().headlineLine2 }}</span>
+      </h2>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      @for (f of data().filters; track f.key) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.is-active]="activeFilter() === f.key"
+          (click)="setFilter(f.key)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Grid -->
+    <div class="projects-grid">
+      @for (p of filteredItems(); track p.id; let i = $index) {
+        <article
+          class="project-card"
+          appScrollReveal
+          [delay]="i * 100"
+          [style.--card-accent]="p.accent">
+          <div class="card-image">
+            <img [src]="p.image" [alt]="p.title" onerror="this.style.display='none'">
+            <div class="card-gradient"></div>
+            <div class="card-links">
+              <a [href]="p.github" target="_blank" rel="noopener noreferrer" class="card-link">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a [href]="p.demo" target="_blank" rel="noopener noreferrer" class="card-link">
+                <i class="fa-solid fa-up-right-from-square"></i> Live
+              </a>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-title-row">
+              <span class="card-dot"></span>
+              <h3 class="card-title">{{ p.title }}</h3>
+            </div>
+            <p class="card-desc">{{ p.description }}</p>
+            <div class="card-tech">
+              @for (t of p.tech; track t) {
+                <span class="tech-tag">{{ t }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- GitHub CTA -->
+    <div class="github-cta">
+      <a [href]="data().githubCta.href" target="_blank" rel="noopener noreferrer" class="github-btn">
+        <i class="fa-brands fa-github"></i> {{ data().githubCta.label }}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{
+  "availabilityBadge": "Available for opportunities",
+  "typewriterRoles": [
+    "Full Stack Developer",
+    "C# / .NET Engineer",
+    "Angular Developer",
+    "API & SQL Builder"
+  ],
+  "bio": "Full stack developer at ThreatLocker building enterprise security tooling with C# / .NET, Angular, and SQL Server. I design APIs, console apps, and multi-tenant internal platforms. Based in Orlando, FL.",
+  "primaryCta": {
+    "label": "View Projects",
+    "href": "#projects"
+  },
+  "secondaryCta": {
+    "label": "Download CV",
+    "href": "assets/resume.pdf",
+    "download": true
+  },
+  "openToWork": {
+    "title": "Open to Work",
+    "subtitle": "Orlando, FL \u00b7 Remote"
+  },
+  "experienceBadge": {
+    "value": "3+",
+    "label": "Years Exp."
+  },
+  "scrollHint": "SCROLL"
+}

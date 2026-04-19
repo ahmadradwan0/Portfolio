@@ -1,0 +1,56 @@
+<section id="work" class="experience s-section">
+  <div class="s-inner">
+    <div appScrollReveal>
+      <app-section-header
+        [number]="data().sectionNumber"
+        [label]="data().sectionLabel"
+        accent="accent3" />
+
+      <h2 class="heading">
+        {{ data().headlineLine1 }}<br />
+        <span class="heading-dim">{{ data().headlineLine2 }}</span>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-wrap">
+      <div class="timeline-line"></div>
+
+      @for (job of data().jobs; track job.title + job.period; let i = $index) {
+        <div
+          class="job-row"
+          appScrollReveal
+          from="left"
+          [delay]="i * 150"
+          [style.--job-accent]="job.accent">
+          <div class="timeline-dot"></div>
+
+          <div class="job-card">
+            <div class="job-head">
+              <div>
+                <h3 class="job-title">{{ job.title }}</h3>
+                <div class="job-meta">
+                  <span class="job-company">{{ job.company }}</span>
+                  <span class="job-location">&middot; {{ job.location }}</span>
+                </div>
+              </div>
+              <div class="job-right">
+                <span class="job-type">{{ job.type }}</span>
+                <span class="job-period">{{ job.period }}</span>
+              </div>
+            </div>
+
+            <ul class="job-bullets">
+              @for (b of job.bullets; track b) {
+                <li>
+                  <span class="bullet-marker">&#9656;</span>
+                  <span>{{ b }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

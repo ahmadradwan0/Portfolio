@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": "main",     "icon": "house",     "label": "Home" },
+    { "id": "projects", "icon": "code",      "label": "Projects" },
+    { "id": "about",    "icon": "user",      "label": "About" },
+    { "id": "work",     "icon": "briefcase", "label": "Experience" },
+    { "id": "contact",  "icon": "envelope",  "label": "Contact" }
+  ]
+}
