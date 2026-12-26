@@ -21,11 +21,14 @@ export interface HeroContent {
   availabilityBadge: string;
   headlineLine1: string;
   headlineLine2: string;
+  headlineCaret?: boolean;
   bio: string;
   primaryCta: HeroCta;
   secondaryCta: HeroCta;
   image: string;
   motion?: 'circuit';
+  asciiSpeed?: number;
+  pulseLabel?: string;
 }
 
 export interface NavItem {

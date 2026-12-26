@@ -2,10 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { hasText } from '../../core/models/content-checks';
 import { HeroCta } from '../../core/models/content.model';
 import { ContentService } from '../../core/services/content.service';
+import { ServerMotionComponent } from './server/server-motion.component';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [ServerMotionComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

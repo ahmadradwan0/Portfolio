@@ -7,7 +7,7 @@ Edit the JSON files in [src/assets/content](src/assets/content) for copy, links,
 | File | Controls |
 | --- | --- |
 | [profile.json](src/assets/content/profile.json) | Name, email, location, years of experience, logo, résumé and footer copyright. `{year}` and `{name}` fill in automatically. |
-| [hero.json](src/assets/content/hero.json) | Badge, headline, bio with `{name}`, artwork and both buttons. Clear a button’s `href` to hide it. |
+| [hero.json](src/assets/content/hero.json) | Badge, headline, optional caret, bio with `{name}`, artwork and both buttons. Clear a button’s `href` to hide it. |
 | [nav.json](src/assets/content/nav.json) | Header links, menu, skip link, theme and back-to-top labels. Reorder or remove links in `items`. |
 | [projects.json](src/assets/content/projects.json) | Cards, filters, inline details and fallback icon. |
 | [case-studies.json](src/assets/content/case-studies.json) | Project pages, interactive diagrams, example walkthroughs and technical notes. |
@@ -43,9 +43,13 @@ The same ID connects the card title to the page heading during navigation. **Bac
 - The optional `backtest` block adds an interactive illustration of one round trip in USD. Percentages apply separately to the purchase and sale. The caption supports `{spend}`, `{buy}`, `{sell}` and `{fee}`. The calculation runs in the browser and makes no trading requests.
 - Each `note` has a title and paragraphs. It appears only inside its project page, at `/projects/<id>#engineering-note`.
 
-## Replace artwork
+## Artwork and motion
 
-Omit `motion` for ordinary images. In `hero.json`, `"motion": "circuit"` makes the stack’s cyan light loop automatically on desktop and mobile. The stack lifts once per desktop hover. On a project with a [prepared local SVG](src/assets/images/README.md#artwork-motion), `"motion": "live"` plays once per desktop hover while the card is closed. Reduced motion disables all three effects.
+In `hero.json`, set `headlineCaret` to `true` to blink twice after the second headline line and fade away. Set it to `false` or omit it to hide the caret. Visitors who prefer reduced motion always see the static headline.
+
+The hero’s `"motion": "circuit"` setting lights the blue board and LEDs. Hover over the stack to reveal ASCII. Set `asciiSpeed` between `0` (still characters) and `1` (full speed). The default is `0.33`. It leaves pointer tracking and the circuit lights unchanged. Set `pulseLabel` to name the button that sends a wave through the stack, or omit it to disable the button.
+
+On a project with a [prepared local SVG](src/assets/images/README.md#artwork-motion), `"motion": "live"` plays once per desktop hover while the card is closed. Omit `motion` for ordinary images. Reduced motion leaves the artwork still.
 
 ## Section keys and optional details
 

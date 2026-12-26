@@ -14,7 +14,7 @@ The alternate covers `terminal.webp` and `cloud.webp` are also available in `ass
 
 ## Artwork motion
 
-- In `hero.json`, `"motion": "circuit"` loops a cyan light around the stack’s middle layer from page load, including on touchscreens. Hovering lifts the stack once without restarting the light. Remove `motion` when replacing the stack with another image.
+- In `hero.json`, `"motion": "circuit"` adds the circuit lights and ASCII reveal to `software-stack.webp`. Their positions follow the traces and faces in that illustration. Remove `motion` when replacing the stack with another image. See the [motion settings](../../../README.md#artwork-and-motion) for timing and controls.
 - For a project, save a self-contained SVG under `assets/images/`, set `image` to its path and add `"motion": "live"` to that project. Omit `motion` for ordinary images.
 - Follow [the VM cover](projects/vm-control-center.svg) for a working example. Give the root `<svg>` the ID `artwork`. In its `<style>`, define `@keyframes live` and set `animation-name: var(--art-play, none)` and a duration on the moving parts. The page sets `--art-play: live` on `<use>` once per desktop hover. Expanded cards and reduced-motion views stay still.
 

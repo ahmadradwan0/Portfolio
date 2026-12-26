@@ -2,6 +2,7 @@
   "availabilityBadge": "Open to opportunities",
   "headlineLine1": "Full Stack",
   "headlineLine2": "Developer.",
+  "headlineCaret": true,
   "bio": "I develop endpoint security features in .NET and Angular for ThreatLocker’s platform, which serves thousands of organizations.",
   "primaryCta": {
     "label": "View projects",
@@ -12,5 +13,7 @@
     "href": "#contact"
   },
   "image": "assets/images/software-stack.webp",
-  "motion": "circuit"
+  "motion": "circuit",
+  "asciiSpeed": 0.33,
+  "pulseLabel": "Send a pulse through the server"
 }
