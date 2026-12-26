@@ -1,0 +1,35 @@
+<section aria-labelledby="demo-title">
+  <h2 class="section-title" id="demo-title">{{ demo().title }}</h2>
+  <p class="body-copy caption">{{ demo().caption }}</p>
+  <div class="walkthrough layout-grid">
+    <div class="steps" role="group" aria-labelledby="demo-title">
+      @for (item of demo().steps; track $index; let i = $index) {
+        <button type="button" [attr.aria-pressed]="i === current()" aria-controls="demo-step"
+                (click)="current.set(i)">
+          <span aria-hidden="true">{{ i + 1 }}</span>
+          {{ item.title }}
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+    <div id="demo-step" aria-live="polite" aria-atomic="true">
+      @for (item of demo().steps; track $index) {
+        <div class="snapshot" [attr.aria-hidden]="current() !== $index">
+          <p class="body-copy">{{ item.description }}</p>
+          <dl>
+            @for (record of item.records; track $index) {
+              <div>
+                <dt>{{ record.label }}</dt>
+                <dd>{{ record.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      }
+    </div>
+  </div>
+  @if (image() && !failed()) {
+    <img [src]="image()" [alt]="step().image?.alt" loading="lazy" decoding="async"
+         (error)="failed.set(true)">
+  }
+</section>

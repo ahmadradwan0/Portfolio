@@ -3,30 +3,32 @@
   "responsibilitiesLabel": "Technical contributions",
   "jobs": [
     {
-      "title": "Full Stack Developer",
+      "title": "Full-stack Developer",
       "company": "ThreatLocker",
       "location": "Orlando, FL",
-      "period": "Current",
+      "period": "Nov 2025 – Present",
       "type": "Full-time",
       "bullets": [
-        "Ship new features and time-sensitive fixes for ThreatLocker’s multi-tenant security portal in short release cycles.",
-        "Develop device management and policy enforcement features in Angular and TypeScript, backed by C# and ASP.NET Core APIs.",
-        "Design SQL Server stored procedures and Elasticsearch aggregations for high-volume audit and telemetry data.",
-        "Integrate Okta and Azure AD with internal services and automate workflows with C# console applications.",
-        "Trace production issues across the Angular client, .NET services and SQL Server to identify the cause and deliver a fix."
+        "Develop audit search tools that help security teams investigate device activity. The work spans Elasticsearch queries, ASP.NET Core endpoints and Angular views.",
+        "Deliver device management and policy enforcement features alongside time-sensitive production fixes in short release cycles.",
+        "Write SQL Server stored procedures and Elasticsearch aggregations for audit records and endpoint telemetry.",
+        "Integrate Okta and Azure AD with internal services and automate recurring workflows with C# console applications."
       ]
     },
     {
       "title": "Application Technician",
       "company": "ThreatLocker",
       "location": "Orlando, FL",
-      "period": "",
+      "period": "May 2025 – Nov 2025",
       "type": "Full-time",
+      "sample": {
+        "label": "Related C# sample · OneDrive Automation",
+        "href": "https://github.com/ahmadradwan0/OneDriveAutomation"
+      },
       "bullets": [
-        "Developed a OneDrive automation tool that the application team adopted to shorten software onboarding.",
-        "Automated installation, updates, removal and file hashing across application versions.",
-        "Validated file hashes and packaged reusable application definitions for customers’ allowlists.",
-        "Reproduced installation failures on Windows and macOS and documented edge cases for the product team."
+        "Developed a OneDrive automation tool that the application team adopted to shorten onboarding. It automated installation, updates, removal and file hashing across releases.",
+        "Verified file hashes and packaged reusable application definitions for customer allowlists.",
+        "Reproduced installation failures on Windows and macOS and documented the conditions that triggered them for the product team."
       ]
     }
   ]

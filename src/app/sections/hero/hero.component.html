@@ -24,7 +24,7 @@
       <p class="body-copy bio">{{ bio() }}</p>
     }
 
-    @if (primary() || secondary()) {
+    @if (primary() || secondary() || resume()) {
       <div class="actions">
         @if (primary(); as action) {
           <a class="button button-primary" [href]="action.href">
@@ -41,6 +41,12 @@
               <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6" />
             </svg>
             {{ action.label }}
+          </a>
+        }
+        @if (resume(); as document) {
+          <a class="resume" [href]="document.href" download>
+            <i aria-hidden="true" class="fa-solid fa-download"></i>
+            {{ document.label }}
           </a>
         }
       </div>

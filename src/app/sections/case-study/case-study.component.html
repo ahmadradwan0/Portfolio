@@ -1,0 +1,71 @@
+@let entry = study();
+@let copy = labels();
+<article class="container study" aria-labelledby="study-title">
+  <a class="back" routerLink="/" [fragment]="returnState().studyCard" [state]="returnState()">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    {{ copy.backLabel }}
+  </a>
+
+  <header class="layout-grid intro">
+    <div>
+      <p class="eyebrow">{{ copy.sectionLabel }}</p>
+      <h1 id="study-title">{{ project().title }}</h1>
+      <p class="body-copy">{{ entry.intro }}</p>
+    </div>
+    @if (tech().length) {
+      <ul class="tech">
+        @for (name of tech(); track $index) {
+          <li>{{ name }}</li>
+        }
+      </ul>
+    }
+  </header>
+
+  <div class="layout-grid context">
+    <section>
+      <h2>{{ copy.challengeLabel }}</h2>
+      <p class="body-copy">{{ entry.challenge }}</p>
+    </section>
+    <section>
+      <h2>{{ copy.approachLabel }}</h2>
+      <p class="body-copy">{{ entry.approach }}</p>
+    </section>
+  </div>
+
+  <section class="architecture" aria-labelledby="flow-title">
+    <h2 class="section-title" id="flow-title">{{ copy.flowLabel }}</h2>
+    <app-system-flow [stages]="entry.flow" />
+  </section>
+
+  @if (backtest(); as example) {
+    <app-backtest-example [example]="example" />
+  }
+
+  <app-study-demo [demo]="entry.demo" />
+
+  <section id="engineering-note" class="layout-grid note" aria-labelledby="note-title" tabindex="-1">
+    <p class="eyebrow">{{ copy.noteLabel }}</p>
+    <div>
+      <h2 id="note-title">{{ entry.note.title }}</h2>
+      @for (paragraph of entry.note.paragraphs; track $index) {
+        <p class="body-copy">{{ paragraph }}</p>
+      }
+    </div>
+  </section>
+
+  <footer>
+    <a class="back" routerLink="/" [fragment]="returnState().studyCard" [state]="returnState()">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      {{ copy.backLabel }}
+    </a>
+    @if (next(); as following) {
+      <a class="next" [routerLink]="['/projects', following.id]">
+        <span>
+          <small>{{ copy.nextLabel }}</small>
+          {{ following.title }}
+        </span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    }
+  </footer>
+</article>

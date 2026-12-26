@@ -3,11 +3,13 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject,
   input, linkedSignal, viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ProjectDetail, ProjectFeature, ProjectItem, ProjectsContent } from '../../core/models/content.model';
 import { ProjectArtworkComponent } from './project-artwork.component';
 
 interface CardProject extends ProjectItem {
   feature: ProjectFeature | null;
+  studyLabel?: string;
   iconClass: string;
   highlights?: ProjectDetail[];
 }
@@ -15,7 +17,7 @@ interface CardProject extends ProjectItem {
 @Component({
   selector: 'article[app-project-card]',
   standalone: true,
-  imports: [NgTemplateOutlet, ProjectArtworkComponent],
+  imports: [NgTemplateOutlet, RouterLink, ProjectArtworkComponent],
   templateUrl: './project-card.component.html',
   styleUrls: ['./project-card.component.css', './project-preview.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

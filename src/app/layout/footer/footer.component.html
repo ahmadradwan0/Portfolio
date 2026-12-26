@@ -8,7 +8,7 @@
       <a [href]="profile()?.resumePath" download>{{ profile()?.resumeLabel }}</a>
     }
     @if (topLabel()) {
-      <a class="to-top" [href]="topHref()">
+      <a class="to-top" [routerLink]="[]" fragment="content">
         {{ topLabel() }}
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 20V4m-7 7 7-7 7 7" />

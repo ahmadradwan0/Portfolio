@@ -1,12 +1,12 @@
 {
   "sectionLabel": "About me",
   "paragraphs": [
-    "I work across the stack on features such as audit search. I write Elasticsearch queries, design ASP.NET Core endpoints and develop Angular views that help security teams investigate device activity.",
-    "In my own projects, I design services that work across multiple interfaces. My VM console and command-line tools share the same C# logic for monitoring hosts and running remote commands."
+    "I develop software for the teams responsible for securing endpoints. At ThreatLocker, I work on the tools they use to manage devices, enforce application policies and trace activity when something looks wrong.",
+    "Outside work, I run a Proxmox lab. I use a dashboard to spot problems across machines and a command-line tool to investigate individual hosts. Both interfaces share the same C# services."
   ],
   "facts": [
     { "field": "location", "text": "{value}", "icon": "location-dot", "iconStyle": "solid" },
-    { "field": "yearsExperience", "text": "{value} years of experience", "icon": "briefcase", "iconStyle": "solid" }
+    { "field": "yearsExperience", "text": "{value} years in technology", "icon": "briefcase", "iconStyle": "solid" }
   ],
   "topicsLabel": "Professional background",
   "tabs": [

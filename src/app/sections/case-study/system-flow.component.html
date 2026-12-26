@@ -1,0 +1,47 @@
+@if (stages().length) {
+  <div class="flow">
+    <ol role="list" [style.--count]="stages().length">
+      @for (stage of stages(); track $index; let index = $index) {
+        <li>
+          @if (!$last) {
+            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <g>
+                <path d="M0 39H32L39 13H61L68 39H100M0 61H32L39 87H61L68 61H100" opacity=".5" />
+                <path d="M0 50H100M48 39 51 50 48 61" />
+                <g class="pulse" [style.animation-delay.s]="index">
+                  <path d="M-7 50H7" opacity=".2" />
+                  <path d="M-7 50H7" />
+                </g>
+              </g>
+            </svg>
+          }
+          <button #node type="button" [attr.aria-pressed]="active() === index" [attr.aria-controls]="panelId"
+                  (click)="active.set(index)" (keydown)="move($event, index)">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 144 120" focusable="false">
+                <!-- Two machined plates, with the bus entering the lower edge. -->
+                <path d="M7 65V75Q7 79 13 82L65 107Q72 110 79 107L131 82Q137 79 137 75V65Z" />
+                <path d="M13 59 65 34Q72 31 79 34L131 59Q143 65 131 71L79 96Q72 99 65 96L13 71Q1 65 13 59Z" />
+                <path d="M72 98V108M18 79 31 85M110 86 114 84M119 82 123 80" />
+                <path d="M16 39V51Q16 55 22 58L66 79Q72 82 78 79L122 58Q128 55 128 51V39Z" />
+                <path class="cap" d="M22 33 66 12Q72 9 78 12L122 33Q134 39 122 45L78 66Q72 69 66 66L22 45Q10 39 22 33Z" />
+                <path d="M72 68V80M90 66 94 64M98 62 102 60M106 58 110 56" />
+              </svg>
+              <i [class]="'fa-solid fa-' + stage.icon"></i>
+            </span>
+            <span>{{ stage.title }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <div class="readout" [id]="panelId" aria-live="polite" aria-atomic="true">
+      @for (stage of stages(); track $index) {
+        <div class="detail" [attr.aria-hidden]="active() !== $index">
+          <h3>{{ stage.title }}</h3>
+          <p class="body-copy">{{ stage.detail }}</p>
+        </div>
+      }
+    </div>
+  </div>
+}

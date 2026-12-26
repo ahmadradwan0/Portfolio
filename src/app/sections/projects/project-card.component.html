@@ -19,6 +19,7 @@
       </div>
       <div class="actions">
         <ng-container [ngTemplateOutlet]="toggleButton" />
+        <ng-container [ngTemplateOutlet]="studyLink" />
         @if (expanded()) {
           <ng-container [ngTemplateOutlet]="links" />
         }
@@ -31,6 +32,7 @@
       <h3 [id]="'project-title-' + index()">{{ item.title }}</h3>
       <p [id]="'project-summary-' + index()">{{ item.summary }}</p>
       <ng-container [ngTemplateOutlet]="toggleButton" />
+      <ng-container [ngTemplateOutlet]="studyLink" />
     </div>
     <div class="media">
       <div class="illustration"
@@ -86,6 +88,17 @@
     <span [id]="'project-action-' + index()">{{ expanded() ? labels().closeLabel : labels().detailsLabel }}</span>
     <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
   </button>
+</ng-template>
+
+<ng-template #studyLink>
+  @if (item.studyLabel) {
+    @let linkId = 'study-link-' + item.id;
+    <a class="study-link" [routerLink]="['/projects', item.id]"
+       [state]="{ studyCard: linkId, projectCategory: filterKey() }"
+       [id]="linkId" [attr.aria-labelledby]="linkId + ' project-title-' + index()">
+      {{ item.studyLabel }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  }
 </ng-template>
 
 <ng-template #badges>

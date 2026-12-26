@@ -1,0 +1,115 @@
+:host { display: block; }
+
+.caption {
+  margin-top: .75rem;
+  max-width: 75ch;
+}
+
+.walkthrough {
+  align-items: start;
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.steps {
+  grid-column: span 4;
+  display: grid;
+  gap: .5rem;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 3.5rem;
+  padding: .75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+button:hover { background: var(--surface); }
+
+button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+button span {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  flex-shrink: 0;
+  font-size: .8125rem;
+  background: var(--border);
+  border-radius: 50%;
+}
+
+[aria-pressed="true"] span {
+  background: var(--action);
+  color: white;
+}
+
+button i {
+  margin-left: auto;
+  font-size: .75em;
+  visibility: hidden;
+}
+
+[aria-pressed="true"] i { visibility: visible; }
+
+#demo-step {
+  display: grid;
+  grid-column: 6 / -1;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the panel at its tallest step as the reader switches examples. */
+.snapshot { grid-area: 1 / 1; align-self: center; }
+.snapshot[aria-hidden="true"] { visibility: hidden; }
+#demo-step p { color: var(--text); }
+
+dl {
+  margin-top: 1.25rem;
+  font-size: .9375rem;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-block: .5rem;
+}
+
+dt { color: var(--muted); }
+dd { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+img {
+  display: block;
+  width: 100%;
+  margin-top: var(--gutter);
+  border-radius: var(--radius);
+  aspect-ratio: 1848 / 1086;
+  object-fit: contain;
+}
+
+@media (max-width: 960px) {
+  .steps { grid-column: span 3; }
+  #demo-step { grid-column: 4 / -1; }
+}
+
+@media (max-width: 760px) {
+  .steps, #demo-step { grid-column: 1 / -1; }
+  .steps { gap: .25rem; }
+  button { min-height: 2.75rem; padding: .5rem; }
+  dl { font-size: .875rem; }
+}

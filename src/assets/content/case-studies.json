@@ -1,0 +1,244 @@
+{
+  "linkLabel": "View case study",
+  "backLabel": "Back to projects",
+  "nextLabel": "Next project",
+  "sectionLabel": "Project case study",
+  "challengeLabel": "The challenge",
+  "approachLabel": "Design approach",
+  "flowLabel": "System architecture",
+  "noteLabel": "Engineering note",
+  "items": [
+    {
+      "id": "trading-bot",
+      "intro": "A .NET trading engine that carries the same strategy from historical replay to paper trading and live execution. Each cycle leaves an audit trail in SQLite.",
+      "challenge": "A backtest can look convincing even when it ignores trading costs. Live execution adds another problem. If the process stops after an order fills, the local record can fall behind the exchange.",
+      "approach": "The engine shares scoring and risk rules across execution modes. Exchange adapters handle orders, the simulator accounts for fees and slippage, and a recovery audit checks unfinished runs after a restart.",
+      "flow": [
+        {
+          "title": "Market data",
+          "icon": "chart-line",
+          "detail": "Historical candles and live market updates feed the same indicator calculations. Replaying a price series lets the strategy run without connecting to a live account."
+        },
+        {
+          "title": "Strategy",
+          "icon": "code-branch",
+          "detail": "The strategy scores each asset using the available indicators. It can propose an order without knowing which exchange or simulator will handle it."
+        },
+        {
+          "title": "Risk limits",
+          "icon": "shield-halved",
+          "detail": "The risk layer checks the proposed order against limits for a single trade and for total exposure to the asset. A blocked proposal stops here."
+        },
+        {
+          "title": "Execution",
+          "icon": "right-left",
+          "detail": "An exchange adapter submits a live order or simulates a fill. During a backtest, the simulator adjusts the fill price for slippage and charges a fee."
+        },
+        {
+          "title": "Audit log",
+          "icon": "database",
+          "detail": "A single SQLite transaction records the cycle, orders, fills and positions together. A separate recovery check revisits runs with an unfinished audit."
+        }
+      ],
+      "backtest": {
+        "title": "One trade after costs",
+        "caption": "This backtest uses fictional prices. It invests {spend} at {buy} and sells at {sell}, with a {fee} fee on each side. Adjust slippage to see how less favorable fills affect the result.",
+        "spend": 1000,
+        "buyPrice": 100,
+        "sellPrice": 101,
+        "feePercent": 0.1,
+        "slippagePercent": 0.15,
+        "maxSlippagePercent": 1,
+        "slippageLabel": "Slippage per side",
+        "grossLabel": "Before costs",
+        "costsLabel": "Impact on return",
+        "netLabel": "Net result"
+      },
+      "demo": {
+        "title": "What survives a power cut?",
+        "caption": "Step through a simulated interruption in an empty database. The counts show committed records for one example order.",
+        "steps": [
+          {
+            "title": "Interrupt the write",
+            "description": "The engine has written an order and its fill inside a transaction. A simulated power cut interrupts the cycle before the commit.",
+            "records": [
+              { "label": "Transaction", "value": "Interrupted" },
+              { "label": "Committed cycles", "value": "0" },
+              { "label": "Committed orders / fills", "value": "0 / 0" }
+            ]
+          },
+          {
+            "title": "Reopen the database",
+            "description": "SQLite discards the unfinished changes. The next process sees a consistent database with no partial order or position from this cycle.",
+            "records": [
+              { "label": "Transaction", "value": "Rolled back" },
+              { "label": "Committed cycles", "value": "0" },
+              { "label": "Orders / fills / positions", "value": "0 / 0 / 0" }
+            ]
+          },
+          {
+            "title": "Record the fill again",
+            "description": "The engine reconciles the existing fill and records the complete cycle. Retrying the database write does not send another order to the exchange.",
+            "records": [
+              { "label": "Transaction", "value": "Committed" },
+              { "label": "Committed cycles", "value": "1" },
+              { "label": "Orders / fills / positions", "value": "1 / 1 / 1" }
+            ]
+          }
+        ]
+      },
+      "note": {
+        "title": "Where a database transaction stops protecting a trade",
+        "paragraphs": [
+          "A trade can finish at the exchange while the local process is still writing to disk. If the process stops between those events, a missing order in SQLite tells us very little about what happened to the money.",
+          "The engine groups a cycle’s orders, fills and positions in one transaction. An interrupted write leaves the previous local state intact. That solves the problem of partial records, but SQLite cannot reverse a fill at an exchange.",
+          "On restart, the engine checks unfinished audits against exchange activity. If the exchange is unavailable, the audit stays open and new activity waits. The cost is a missed trading opportunity. The benefit is that the next decision can use a reconciled position."
+        ]
+      }
+    },
+    {
+      "id": "vm-control-center",
+      "intro": "An Angular dashboard and a command-line tool for operating a Proxmox lab. Both use the same C# services to inspect hosts, virtual machines and LXC containers.",
+      "challenge": "A virtual machine can be running normally even when its most recent backup has failed. Finding that gap means comparing guest status, task history and the age of the last successful backup.",
+      "approach": "The ASP.NET Core API exposes host metrics, recent tasks and backup records. Angular brings those signals together and flags guests that need attention. The CLI reuses the services behind the API.",
+      "flow": [
+        {
+          "title": "Proxmox",
+          "icon": "server",
+          "detail": "The host reports guest inventory, CPU and memory use, storage health, scheduled jobs and recent tasks. Backup records include the time of the last copy."
+        },
+        {
+          "title": "C# services",
+          "icon": "layer-group",
+          "detail": "Shared services query Proxmox and handle predefined SSH operations. Both the command-line tool and the web API use these services."
+        },
+        {
+          "title": "Web API",
+          "icon": "code",
+          "detail": "ASP.NET Core returns structured records for each request. The dashboard receives timestamps and task outcomes without having to understand the host’s connection details."
+        },
+        {
+          "title": "Angular console",
+          "icon": "display",
+          "detail": "The console compares the age of each backup with a seven-day threshold and checks for failed tasks in the last 24 hours. Each alert answers a different operational question."
+        }
+      ],
+      "demo": {
+        "title": "Tracing a missed backup",
+        "caption": "Screenshots of the actual dashboard running against fictional hosts and sample backup records. Select a step to compare the two snapshots.",
+        "steps": [
+          {
+            "title": "Find the failure",
+            "description": "Guest 201’s most recent backup task failed. The backup panel shows that the last successful copy is eight days old, past the seven-day warning threshold.",
+            "records": [
+              { "label": "Guest", "value": "analytics · 201" },
+              { "label": "Latest backup task", "value": "Failed" },
+              { "label": "Last successful backup", "value": "8 days ago" }
+            ],
+            "image": {
+              "src": "assets/images/case-studies/dashboard-light.png",
+              "dark": "assets/images/case-studies/dashboard-dark.png",
+              "alt": "Proxmox dashboard with a failed backup for guest 201. The analytics guest’s last backup was eight days ago."
+            }
+          },
+          {
+            "title": "Verify the next backup",
+            "description": "After another backup succeeds, the age warning clears. The earlier failure remains in task history, so an operator can still see what happened.",
+            "records": [
+              { "label": "Guest", "value": "analytics · 201" },
+              { "label": "Latest backup task", "value": "Succeeded" },
+              { "label": "Last successful backup", "value": "4 minutes ago" }
+            ],
+            "image": {
+              "src": "assets/images/case-studies/verified-light.png",
+              "dark": "assets/images/case-studies/verified-dark.png",
+              "alt": "The same guest now has a successful backup from four minutes ago. Its previous failed task is still visible."
+            }
+          }
+        ]
+      },
+      "note": {
+        "title": "Sharing C# services between a dashboard and a CLI",
+        "paragraphs": [
+          "A terminal is convenient when the target is already known. A dashboard is better for comparing machines. Both need the same answer when they ask a host for its guests or inspect resource usage.",
+          "The Proxmox queries and SSH operations live in shared C# services. The CLI turns their results into console output. The web application calls the same services through ASP.NET Core and presents the records alongside trends and recent tasks.",
+          "The distinction matters for alerts. A backup timestamp is a fact about a guest. Whether to flag it after seven days is a decision the dashboard makes. Keeping those concerns separate lets the interface change its warning rules without rewriting how the system talks to Proxmox."
+        ]
+      }
+    },
+    {
+      "id": "custom-ai-assistant",
+      "intro": "A conversational service in development for web chat, Telegram and phone calls. A shared .NET service retrieves relevant facts from SQLite and prepares a text or voice response.",
+      "challenge": "People rarely repeat the exact words they used when saving a fact. A search for a release date should also find a launch plan, even if the wording changes. A slow embedding request can interrupt that lookup.",
+      "approach": "The service combines keyword matches with semantic similarity. If an embedding request times out, keyword search can still return relevant facts. Each interface handles its own input and output.",
+      "flow": [
+        {
+          "title": "Interfaces",
+          "icon": "comments",
+          "detail": "Web chat and Telegram accept text. For a phone call, speech is transcribed before the request reaches the conversation service."
+        },
+        {
+          "title": "Conversation",
+          "icon": "microphone-lines",
+          "detail": "The shared .NET service receives the message and requests relevant facts. The retrieval logic is independent of the interface that supplied the question."
+        },
+        {
+          "title": "Memory search",
+          "icon": "database",
+          "detail": "SQLite supplies keyword matches. When embeddings are available, semantic search adds candidates whose wording differs from the original question."
+        },
+        {
+          "title": "Ranking",
+          "icon": "arrow-down-wide-short",
+          "detail": "The retrieval service combines ranked results and selects relevant facts. If the embedding request times out, lexical matches can still supply context."
+        },
+        {
+          "title": "Response",
+          "icon": "comment-dots",
+          "detail": "The selected context accompanies the question when the assistant generates a reply. The client delivers the response as text or synthesized speech."
+        }
+      ],
+      "demo": {
+        "title": "Finding a release date",
+        "caption": "An illustrative conversation with a fictional project. Compare the same lookup with and without semantic search.",
+        "steps": [
+          {
+            "title": "Save a fact",
+            "description": "A user saves a launch date. The assistant can retrieve that fact later, even if the next question arrives through a different interface.",
+            "records": [
+              { "label": "Interface", "value": "Web chat" },
+              { "label": "Project", "value": "Orion" },
+              { "label": "Saved fact", "value": "Orion launches on 12 June." }
+            ]
+          },
+          {
+            "title": "Ask by voice",
+            "description": "The caller asks when Orion will be released. The name provides an exact match, while the relationship between “launch” and “release” gives semantic search another signal.",
+            "records": [
+              { "label": "Transcript", "value": "When is the Orion release?" },
+              { "label": "Retrieval", "value": "Keyword + semantic" },
+              { "label": "Example reply", "value": "Orion launches on 12 June." }
+            ]
+          },
+          {
+            "title": "Simulate a timeout",
+            "description": "This time the embedding request times out. The exact word “Orion” is still present in the stored fact, so the keyword search can recover the date on its own.",
+            "records": [
+              { "label": "Transcript", "value": "When is the Orion release?" },
+              { "label": "Retrieval", "value": "Keyword only" },
+              { "label": "Example reply", "value": "Orion launches on 12 June." }
+            ]
+          }
+        ]
+      },
+      "note": {
+        "title": "Keeping memory search useful when embeddings time out",
+        "paragraphs": [
+          "A saved note says “Orion launches on 12 June.” Someone asks, “When is the Orion release?” The project name is an exact match. Connecting “release” with “launches” requires recognizing that the two words refer to the same event.",
+          "The service asks two different questions of the stored facts. Which records contain the query terms? Which are closest in meaning? It combines the ranked lists before choosing context for the reply.",
+          "When the embedding service times out, retrieval continues with keyword matches. This works for the Orion example because the question includes the project name. A vague follow-up such as “When does it ship?” may lose the only clue that connects it to the saved fact."
+        ]
+      }
+    }
+  ]
+}

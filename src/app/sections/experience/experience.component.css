@@ -47,6 +47,23 @@
   margin-right: 0.5rem;
 }
 
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  margin-top: .5rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.sample i:last-child { font-size: .75em; }
+.sample:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
 details {
   margin-top: 0.5rem;
 }

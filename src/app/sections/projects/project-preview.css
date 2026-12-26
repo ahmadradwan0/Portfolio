@@ -164,6 +164,15 @@
 
 .caption button i { transition: transform var(--motion); }
 
+/* Keep the link above the details button's extended hit area. */
+.caption .study-link {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  width: fit-content;
+  font-size: .9375rem;
+}
+
 @container (width > 490px) {
   .highlights p { min-block-size: 3lh; }
   .highlights + .description { display: none; }

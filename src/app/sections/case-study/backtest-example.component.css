@@ -1,0 +1,36 @@
+:host { display: block; }
+section {
+  align-items: center;
+  padding-block: var(--space);
+  border-block: 1px solid var(--border);
+}
+.intro { grid-column: span 5; }
+p { margin-top: 1rem; }
+.calculator {
+  grid-column: 7 / -1;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+.control, dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
+.control { font-weight: 600; }
+strong, dl div:last-child dd { color: var(--accent); }
+input { width: 100%; height: 2.75rem; accent-color: var(--action); cursor: pointer; }
+dl { margin-top: .5rem; gap: 1rem; }
+dt { color: var(--muted); font-size: .875rem; }
+dd {
+  margin-top: .25rem;
+  font: 750 clamp(1.25rem, 2.1vw, 1.75rem)/1.3 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+dl div:last-child dd.loss { color: var(--danger); }
+@media (max-width: 960px) {
+  .intro, .calculator { grid-column: 1 / -1; }
+}

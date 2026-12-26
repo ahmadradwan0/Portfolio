@@ -9,8 +9,8 @@
   "items": [
     { "id": "main", "label": "Home" },
     { "id": "projects", "label": "Projects" },
-    { "id": "about", "label": "About" },
     { "id": "work", "label": "Experience" },
+    { "id": "about", "label": "About" },
     { "id": "contact", "label": "Contact" }
   ]
 }

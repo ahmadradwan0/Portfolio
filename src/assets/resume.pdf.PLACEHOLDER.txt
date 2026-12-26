@@ -1,2 +1,2 @@
 Place the PDF at src/assets/resume.pdf and set resumePath in profile.json to "assets/resume.pdf".
-Leave resumePath empty to hide the footer download.
+Leave resumePath empty to hide both the hero and footer downloads until the final PDF is ready.

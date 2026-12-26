@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router } from '@angular/router';
 import { hasText } from '../../core/models/content-checks';
 import { ProjectDetail } from '../../core/models/content.model';
 import { ContentService } from '../../core/services/content.service';
@@ -41,6 +43,7 @@ export class ProjectsComponent {
       return {
         ...project,
         feature,
+        studyLabel: this.content.studyFor(project.id) ? this.content.caseStudies()?.linkLabel : undefined,
         categories: (project.categories ?? []).map(name => name.trim()).filter(Boolean),
         tech: (project.tech ?? []).map(name => name.trim()).filter(Boolean),
         steps: projectDetails(project.steps),
@@ -74,7 +77,24 @@ export class ProjectsComponent {
     ];
   });
 
-  readonly activeFilter = linkedSignal(() => this.filters().at(0));
+  readonly activeFilter = linkedSignal(() => {
+    const filters = this.filters();
+    return filters.find(filter => filter.key === history.state?.projectCategory) ?? filters.at(0);
+  });
+
+  constructor() {
+    // Keep the category and source link with the home scroll position for Back and Forward.
+    const router = inject(Router);
+    router.events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (!(event instanceof NavigationStart) || event.navigationTrigger !== 'imperative') return;
+      const filter = this.activeFilter();
+      const studyCard = router.currentNavigation()?.extras.state?.['studyCard'];
+      if (filter || studyCard) {
+        history.replaceState({ ...history.state, projectCategory: filter?.key, studyCard }, '');
+      }
+    });
+  }
+
   readonly filteredItems = computed(() => {
     const category = this.activeFilter()?.key;
     const items = category

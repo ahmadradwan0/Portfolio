@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { hasText } from '../../core/models/content-checks';
 import { ContentService } from '../../core/services/content.service';
 import { ScrollService } from '../../core/services/scroll.service';
@@ -10,7 +11,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 @Component({
   selector: 'app-site-header',
   standalone: true,
-  imports: [SocialLinksComponent, ThemeToggleComponent],
+  imports: [RouterLink, SocialLinksComponent, ThemeToggleComponent],
   templateUrl: './site-header.component.html',
   styleUrl: './site-header.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,7 +29,7 @@ export class SiteHeaderComponent {
 
   readonly nav = computed(() => this.content.nav()!);
   readonly profile = this.content.profile;
-  readonly topHref = this.content.topHref;
+  readonly topAnchor = this.content.topAnchor;
   readonly items = computed(() => this.nav().items.filter(item =>
     hasText(item?.label) && this.content.hasSection(item.id),
   ));

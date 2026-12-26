@@ -84,6 +84,7 @@ export interface JobItem {
   period: string;
   type: string;
   bullets: string[];
+  sample?: { label: string; href: string };
 }
 
 export interface ExperienceContent {

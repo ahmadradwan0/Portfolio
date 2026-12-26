@@ -1,0 +1,25 @@
+@let copy = example();
+@let trade = result();
+<section class="layout-grid" aria-labelledby="backtest-title">
+  <div class="intro">
+    <h2 id="backtest-title" class="section-title">{{ copy.title }}</h2>
+    <p class="body-copy">{{ caption() }}</p>
+  </div>
+  <div class="calculator">
+    <div class="control">
+      <label for="slippage">{{ copy.slippageLabel }}</label>
+      <strong>{{ slippage() | number:'1.2-2' }}%</strong>
+    </div>
+    <input id="slippage" #slider type="range" min="0" [max]="copy.maxSlippagePercent"
+           step="0.01" [value]="slippage()" [attr.aria-valuetext]="slippage() + '%'"
+           (input)="slippage.set(slider.valueAsNumber)">
+    <dl aria-live="polite" aria-atomic="true">
+      <div><dt>{{ copy.grossLabel }}</dt><dd>{{ trade.gross | currency }}</dd></div>
+      <div><dt>{{ copy.costsLabel }}</dt><dd>{{ trade.impact | currency }}</dd></div>
+      <div>
+        <dt>{{ copy.netLabel }}</dt>
+        <dd [class.loss]="trade.net < 0">{{ trade.net | currency }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

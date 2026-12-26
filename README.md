@@ -1,6 +1,6 @@
 # Ahmad Radwan’s portfolio
 
-Edit the nine JSON files in [src/assets/content](src/assets/content) for copy, links, labels and settings. Keep the keys, use double quotes and omit trailing commas. Array order controls display order. When adding files, use the [image guide](src/assets/images/README.md).
+Edit the JSON files in [src/assets/content](src/assets/content) for copy, links, labels and settings. Keep the keys, use double quotes and omit trailing commas. Array order controls display order. When adding files, use the [image guide](src/assets/images/README.md).
 
 ## Where to edit
 
@@ -10,8 +10,9 @@ Edit the nine JSON files in [src/assets/content](src/assets/content) for copy, l
 | [hero.json](src/assets/content/hero.json) | Badge, headline, bio with `{name}`, artwork and both buttons. Clear a button’s `href` to hide it. |
 | [nav.json](src/assets/content/nav.json) | Header links, menu, skip link, theme and back-to-top labels. Reorder or remove links in `items`. |
 | [projects.json](src/assets/content/projects.json) | Cards, filters, inline details and fallback icon. |
+| [case-studies.json](src/assets/content/case-studies.json) | Project pages, interactive diagrams, example walkthroughs and technical notes. |
 | [about.json](src/assets/content/about.json) | Paragraphs, facts using `{value}` from the profile, tabs and their lists. |
-| [experience.json](src/assets/content/experience.json) | Jobs and responsibilities. The first bullet is visible initially. Extra bullets expand. A blank `period` hides the date. |
+| [experience.json](src/assets/content/experience.json) | Roles, dates and contributions. The first bullet is visible initially. Extra bullets expand. A blank `period` hides the date. To link a related public example, provide `sample.label` and an HTTPS `sample.href`. |
 | [contact.json](src/assets/content/contact.json) | Email and copy labels, Formspree endpoint, fields and feedback. |
 | [social.json](src/assets/content/social.json) | Links appear in the footer by default. Set `inContact` to `true` to move a link beside Email me. Set `inHeader` to `true` to also show a header icon. Use HTTPS or `mailto:{email}`. |
 | [meta.json](src/assets/content/meta.json) | Page title, description, absolute canonical URL and sharing image. |
@@ -30,15 +31,27 @@ In `projects.json`, set `featured.id` to an existing project’s `id` and `featu
 
 For a transparent illustration over the blue background, set `featuredImage` on that project. If omitted, the feature uses its usual `image`. The standard card keeps its original cover when another project is featured.
 
+## Case studies
+
+Each project keeps its inline details. To add a case study, copy an entry in [case-studies.json](src/assets/content/case-studies.json) and set its `id` to the matching project ID as a string. Use a unique URL-friendly ID. The page at `/projects/<id>` reuses the project title and technologies. Removing its study hides the case study link without removing the project.
+
+The same ID connects the card title to the page heading during navigation. **Back to projects** returns to that card. Browsers without view transitions and visitors who prefer reduced motion get an instant page change.
+
+- `intro`, `challenge` and `approach` describe the problem and the design decision.
+- Each `flow` stage has a short title, a Font Awesome solid icon name without the `fa-` prefix and a detail paragraph. Select a stage or use the arrow keys to read its detail.
+- Each `demo.steps` entry contains a title, description and a list of label/value records. To add a screenshot, include `image.src`, `image.alt` and optionally `image.dark`. Use public-safe examples. The dashboard captures show the real interface with fictional data.
+- The optional `backtest` block adds an interactive illustration of one round trip in USD. Percentages apply separately to the purchase and sale. The caption supports `{spend}`, `{buy}`, `{sell}` and `{fee}`. The calculation runs in the browser and makes no trading requests.
+- Each `note` has a title and paragraphs. It appears only inside its project page, at `/projects/<id>#engineering-note`.
+
 ## Replace artwork
 
 Omit `motion` for ordinary images. In `hero.json`, `"motion": "circuit"` makes the stack’s cyan light loop automatically on desktop and mobile. The stack lifts once per desktop hover. On a project with a [prepared local SVG](src/assets/images/README.md#artwork-motion), `"motion": "live"` plays once per desktop hover while the card is closed. Reduced motion disables all three effects.
 
 ## Section keys and optional details
 
-- Navigation IDs are `main` (hero), `projects`, `about`, `work` (experience) and `contact`. Use a leading `#` only in links such as `#work`. Reordering the menu keeps the page sections in place.
+- Navigation IDs are `main` (hero), `projects`, `work` (experience), `about` and `contact`. Use a leading `#` only in links such as `#work`. Reordering the menu keeps the page sections in place.
 - About tab keys are `skills`, `education` and `certifications`. Leave an unused list as `[]`. Unknown keys, unlabeled tabs and empty topics stay hidden. An empty `jobs` array hides Experience.
-- Leave `resumePath` empty until the PDF exists. For `src/assets/resume.pdf`, set it to `assets/resume.pdf` to show the footer download.
+- Leave `resumePath` empty until the PDF exists. Place the final PDF at `src/assets/resume.pdf`, then set `resumePath` in `profile.json` to `assets/resume.pdf` to show downloads in the hero and footer.
 - Leave `formspreeUrl` empty to hide the form. To enable it, supply `https://formspree.io/f/<form-id>` and labeled fields of type `text`, `email` or `textarea`. Keep `profile.json` → `email` current for the direct link.
 
 ## Preview and publish

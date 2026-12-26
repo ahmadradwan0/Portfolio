@@ -1,8 +1,8 @@
-<a class="skip button button-primary" href="#content">{{ nav().skipLabel }}</a>
+<a class="skip button button-primary" [routerLink]="[]" fragment="content">{{ nav().skipLabel }}</a>
 <header>
   <div class="container header-inner">
     @if (profile(); as person) {
-      <a class="brand" [href]="topHref()" (click)="mobileOpen.set(false)">
+      <a class="brand" routerLink="/" [fragment]="topAnchor()" (click)="mobileOpen.set(false)">
         @if (person.logo) {
           <img [src]="person.logo" width="34" height="34" alt="">
         }
@@ -24,7 +24,7 @@
       </button>
       <nav id="primary-nav" [attr.aria-label]="nav().label" [class.is-open]="mobileOpen()">
         @for (item of items(); track item.id) {
-          <a [href]="'#' + item.id"
+          <a routerLink="/" [fragment]="item.id"
              [attr.aria-current]="activeId() === item.id ? 'location' : null"
              (click)="mobileOpen.set(false)">
             {{ item.label }}

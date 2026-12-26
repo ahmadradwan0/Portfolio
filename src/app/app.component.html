@@ -2,20 +2,6 @@
   <app-site-header />
 }
 <main id="content" tabindex="-1">
-  @if (content.hero()) {
-    <app-hero />
-  }
-  @if (content.projects()) {
-    <app-projects />
-  }
-  @if (content.about()) {
-    <app-about />
-  }
-  @if (content.hasSection('work')) {
-    <app-experience />
-  }
-  @if (content.hasSection('contact')) {
-    <app-contact />
-  }
+  <router-outlet />
 </main>
 <app-footer />

@@ -23,6 +23,12 @@ export class HeroComponent {
   });
   readonly primary = computed(() => this.visibleAction(this.hero().primaryCta));
   readonly secondary = computed(() => this.visibleAction(this.hero().secondaryCta));
+  readonly resume = computed(() => {
+    const profile = this.profile();
+    const href = profile?.resumePath?.trim();
+    const label = profile?.resumeLabel?.trim();
+    return href && label ? { href, label } : null;
+  });
   readonly imageFailed = signal(false);
 
   private visibleAction(action: HeroCta): HeroCta | null {

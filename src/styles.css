@@ -258,8 +258,89 @@ button, input, textarea {
   to { stroke-dashoffset: -1.1; }
 }
 
+/* Only the selected card and its case study opt into route animations. */
+@supports (view-transition-name: study-title) {
+  :root { view-transition-name: none; }
+  :root:has(.study-source) { view-transition-name: root; }
+  :root:has(.study-source) app-site-header { view-transition-name: site-header; }
+  .study-source .context { view-transition-name: study-context; }
+  .study-source .feature .art, .study-source .preview .media { view-transition-name: study-art; }
+
+  /* Narrow cards use display: contents on the media wrapper. */
+  @container (max-width: 490px) {
+    .study-source .preview .media { view-transition-name: none; }
+    .study-source .preview .poster { view-transition-name: study-art; }
+  }
+
+  .shared-title {
+    view-transition-name: study-title;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  :root:has(.study-source)::view-transition {
+    --study-ease: cubic-bezier(.22, .75, .18, 1);
+    background: var(--bg);
+  }
+
+  ::view-transition-group(site-header) { z-index: 2; animation: none; }
+  ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(site-header) { display: none; }
+
+  ::view-transition-group(study-title) {
+    z-index: 1;
+    animation-duration: 430ms;
+    animation-timing-function: var(--study-ease);
+  }
+
+  /* Move one sharp heading in both directions, even when the line breaks differ. */
+  ::view-transition-old(study-title), ::view-transition-new(study-title) {
+    animation: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  :where(:root:has(#study-title))::view-transition-old(study-title),
+  :where(:root:has(#project-list))::view-transition-new(study-title) {
+    display: none;
+  }
+
+  /* Keep the visible end of a transition when the other title is offscreen. */
+  ::view-transition-old(study-title):only-child, ::view-transition-new(study-title):only-child {
+    display: block;
+  }
+
+  ::view-transition-group(study-art) { --study-shift: 28px 0; }
+  ::view-transition-group(study-context) { --study-shift: 0 14px; }
+
+  ::view-transition-old(root), ::view-transition-old(study-title):only-child {
+    animation: study-out 284ms var(--study-ease) both;
+  }
+  ::view-transition-new(root), ::view-transition-new(study-title):only-child {
+    animation: study-in 310ms var(--study-ease) 108ms both;
+  }
+  ::view-transition-old(study-art) { animation: study-out 275ms var(--study-ease) both; }
+  ::view-transition-new(study-art) { animation: study-in 275ms var(--study-ease) 146ms both; }
+  ::view-transition-old(study-context) { animation: study-out 267ms var(--study-ease) both; }
+  ::view-transition-new(study-context) { animation: study-in 267ms var(--study-ease) 163ms both; }
+}
+
+@keyframes study-in {
+  from { opacity: 0; translate: var(--study-shift, 0 0); }
+}
+
+@keyframes study-out {
+  to { opacity: 0; translate: var(--study-shift, 0 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
 
   *, *::before, *::after {
     transition-duration: 0s !important;

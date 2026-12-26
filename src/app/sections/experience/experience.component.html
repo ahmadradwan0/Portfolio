@@ -1,7 +1,7 @@
 <section id="work" class="page-section" aria-labelledby="work-title">
   <div class="container">
     <h2 id="work-title" class="section-title">{{ data().sectionLabel }}</h2>
-    @for (job of data().jobs; track $index) {
+    @for (job of jobs(); track $index) {
       <article class="layout-grid role-row" [attr.aria-labelledby]="'role-' + $index">
         <header class="role-title">
           <h3 [id]="'role-' + $index">{{ job.title }}</h3>
@@ -17,6 +17,13 @@
               <span>{{ job.type }}</span>
             }
           </p>
+          @if (job.sample; as sample) {
+            <a class="sample" [href]="sample.href" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              {{ sample.label }}
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          }
         </header>
         <div class="role-description">
           @if (job.bullets.length) {
