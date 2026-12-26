@@ -247,6 +247,17 @@ button, input, textarea {
   }
 }
 
+@keyframes hero-stack-lift {
+  25%, 60% { transform: translateY(-4px); }
+  50% { filter: brightness(1.05); }
+}
+
+@keyframes hero-circuit-sweep {
+  from { stroke-dashoffset: .22; }
+  22%, 70% { opacity: 1; }
+  to { stroke-dashoffset: -1.1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
