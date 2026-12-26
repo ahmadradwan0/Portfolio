@@ -6,10 +6,33 @@
         <p class="body-copy">{{ contact.description }}</p>
       </div>
 
-      @if (email()) {
-        <div class="direct-email">
-          <p class="email-address">{{ email() }}</p>
-          <div class="actions">
+      <div class="direct-contact">
+        @if (email()) {
+          <div class="email-row">
+            <p class="email-address">{{ email() }}</p>
+            <div class="copy-control" [class.copied]="copyState() === 'copied'">
+              <button type="button" class="icon-button" [attr.aria-label]="contact.copyLabel" (click)="copyEmail()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  @if (copyState() === 'copied') {
+                    <path d="m4 12 5 5L20 6" />
+                  } @else {
+                    <rect x="8" y="8" width="13" height="13" rx="2" />
+                    <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+                  }
+                </svg>
+              </button>
+              <span class="copy-hint" role="status">
+                @if (copyState() === 'copied') {
+                  {{ contact.copiedLabel }}
+                } @else {
+                  <span aria-hidden="true">{{ contact.copyLabel }}</span>
+                }
+              </span>
+            </div>
+          </div>
+        }
+        <div class="actions">
+          @if (email()) {
             <a class="button button-primary" [href]="'mailto:' + email()">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="3" />
@@ -17,25 +40,13 @@
               </svg>
               {{ contact.emailLabel }}
             </a>
-            <button type="button" class="button button-secondary" (click)="copyEmail()">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                @if (copyState() === 'copied') {
-                  <path d="m4 12 5 5L20 6" />
-                } @else {
-                  <rect x="8" y="8" width="13" height="13" rx="2" />
-                  <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
-                }
-              </svg>
-              <span aria-live="polite" aria-atomic="true">
-                {{ copyState() === 'copied' ? contact.copiedLabel : contact.copyLabel }}
-              </span>
-            </button>
-          </div>
-          @if (copyState() === 'failed') {
-            <p class="error" role="alert">{{ contact.copyError }}</p>
           }
+          <app-social-links [contact]="true" />
         </div>
-      }
+        @if (copyState() === 'failed') {
+          <p class="error" role="alert">{{ contact.copyError }}</p>
+        }
+      </div>
 
       @if (formUrl()) {
         <div class="form-panel">

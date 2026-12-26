@@ -13,7 +13,7 @@ Edit the nine JSON files in [src/assets/content](src/assets/content) for copy, l
 | [about.json](src/assets/content/about.json) | Paragraphs, facts using `{value}` from the profile, tabs and their lists. |
 | [experience.json](src/assets/content/experience.json) | Jobs and responsibilities. The first bullet is visible initially. Extra bullets expand. A blank `period` hides the date. |
 | [contact.json](src/assets/content/contact.json) | Email and copy labels, Formspree endpoint, fields and feedback. |
-| [social.json](src/assets/content/social.json) | Footer links. Set `inHeader` to `true` for a header icon too. Use HTTPS or `mailto:{email}`. |
+| [social.json](src/assets/content/social.json) | Links appear in the footer by default. Set `inContact` to `true` to move a link beside Email me. Set `inHeader` to `true` to also show a header icon. Use HTTPS or `mailto:{email}`. |
 | [meta.json](src/assets/content/meta.json) | Page title, description, absolute canonical URL and sharing image. |
 
 ## Replace a project
@@ -26,16 +26,20 @@ For regular desktop cards, write one short sentence each for `overview` and `fea
 
 ### Feature a project
 
-In `projects.json`, set `featured.id` to an existing project’s `id` and `featured.label` to its heading. Set `featured.tilt` to `false` for a still image. Remove the `featured` object to restore the standard grid. The top-level `detailsLabel` and `closeLabel` control the expand and collapse buttons.
+In `projects.json`, set `featured.id` to an existing project’s `id` and `featured.label` to its heading. Remove the `featured` object to restore the standard grid. The top-level `detailsLabel` and `closeLabel` control the expand and collapse buttons.
 
 For a transparent illustration over the blue background, set `featuredImage` on that project. If omitted, the feature uses its usual `image`. The standard card keeps its original cover when another project is featured.
+
+## Replace artwork
+
+Omit `motion` for ordinary images. In `hero.json`, `"motion": "circuit"` makes the stack’s cyan light loop automatically on desktop and mobile. The stack lifts once per desktop hover. On a project with a [prepared local SVG](src/assets/images/README.md#artwork-motion), `"motion": "live"` plays once per desktop hover while the card is closed. Reduced motion disables all three effects.
 
 ## Section keys and optional details
 
 - Navigation IDs are `main` (hero), `projects`, `about`, `work` (experience) and `contact`. Use a leading `#` only in links such as `#work`. Reordering the menu keeps the page sections in place.
 - About tab keys are `skills`, `education` and `certifications`. Leave an unused list as `[]`. Unknown keys, unlabeled tabs and empty topics stay hidden. An empty `jobs` array hides Experience.
 - Leave `resumePath` empty until the PDF exists. For `src/assets/resume.pdf`, set it to `assets/resume.pdf` to show the footer download.
-- Leave `formspreeUrl` empty for direct email only. To enable the form, supply `https://formspree.io/f/<form-id>` and labeled fields of type `text`, `email` or `textarea`. Keep `profile.json` → `email` current for the direct link.
+- Leave `formspreeUrl` empty to hide the form. To enable it, supply `https://formspree.io/f/<form-id>` and labeled fields of type `text`, `email` or `textarea`. Keep `profile.json` → `email` current for the direct link.
 
 ## Preview and publish
 

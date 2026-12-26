@@ -10,13 +10,19 @@
   margin-bottom: 1.5rem;
 }
 
-.direct-email, .form-panel {
+.direct-contact, .form-panel {
   grid-column: 7 / -1;
   min-width: 0;
 }
 
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin-bottom: 1rem;
+}
+
 .email-address {
-  margin: 0 0 1.5rem;
   color: var(--text);
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   line-height: 1.3;
@@ -26,13 +32,53 @@
   user-select: all;
 }
 
+.copy-control {
+  position: relative;
+  flex: none;
+}
+
+.copy-control button {
+  display: flex;
+  color: var(--muted);
+}
+
+.copy-control button:focus-visible { color: var(--accent); }
+.copy-control.copied button { color: var(--success); }
+
+.copy-hint {
+  position: absolute;
+  bottom: calc(100% + .5rem);
+  right: 0;
+  width: max-content;
+  padding: .25rem .625rem;
+  border-radius: .5rem;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .8125rem;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.copy-control button:focus-visible + .copy-hint,
+.copy-control.copied .copy-hint {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .copy-control:not(.copied) button:hover { color: var(--accent); }
+  .copy-control button:hover + .copy-hint { opacity: 1; }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.actions svg {
+.actions app-social-links { display: contents; }
+
+.direct-contact svg {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
@@ -50,7 +96,7 @@
   color: var(--danger);
 }
 
-.direct-email .error {
+.direct-contact .error {
   margin-top: 1rem;
 }
 
@@ -60,7 +106,7 @@
   row-gap: 2rem;
 }
 
-.has-form .direct-email {
+.has-form .direct-contact {
   grid-column: 1 / span 5;
   grid-row: 2;
 }
@@ -140,11 +186,11 @@ form .button:disabled {
 }
 
 @media (max-width: 960px) {
-  .contact-intro, .direct-email, .form-panel {
+  .contact-intro, .direct-contact, .form-panel {
     grid-column: span 4;
   }
 
-  .has-form .direct-email {
+  .has-form .direct-contact {
     grid-column: 1 / span 4;
   }
 
@@ -163,14 +209,14 @@ form .button:disabled {
     row-gap: 2rem;
   }
 
-  .contact-intro, .direct-email, .has-form .direct-email, .form-panel {
+  .contact-intro, .direct-contact, .has-form .direct-contact, .form-panel {
     grid-column: 1 / -1;
     grid-row: auto;
   }
 }
 
 @media (max-width: 400px) {
-  .actions .button, form .button {
-    width: 100%;
-  }
+  .email-address { font-size: clamp(1rem, 5.35vw, 1.25rem); }
+  .actions { flex-direction: column; }
+  form .button { width: 100%; }
 }

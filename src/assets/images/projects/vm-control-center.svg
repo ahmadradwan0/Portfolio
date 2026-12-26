@@ -1,0 +1,167 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .dial, .meter {
+        animation-name: var(--art-play, none);
+        animation-timing-function: ease-in-out;
+      }
+      .dial {
+        --peak: rotate(62deg);
+        transform-origin: 0 0;
+        animation-duration: 1340ms;
+      }
+      .meter {
+        --peak: scaleX(.74);
+        transform-origin: 63px 0;
+        animation-duration: 910ms;
+      }
+      .meter + .meter {
+        --peak: scaleX(.57);
+        animation-delay: 180ms;
+      }
+    }
+
+    @keyframes live {
+      50% { transform: var(--peak); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="edge" x1=".1" y1="0" x2=".28" y2="1">
+      <stop stop-color="#d1cdff"/>
+      <stop offset=".08" stop-color="#827fad"/>
+      <stop offset=".15" stop-color="#4d4d7b"/>
+      <stop offset=".79" stop-color="#242546"/>
+      <stop offset=".94" stop-color="#525283"/>
+      <stop offset="1" stop-color="#15162f"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1=".16" y1="0" x2=".7" y2="1">
+      <stop stop-color="#f0f0ff"/>
+      <stop offset=".09" stop-color="#8585b3"/>
+      <stop offset=".34" stop-color="#47466d"/>
+      <stop offset=".76" stop-color="#161835"/>
+      <stop offset="1" stop-color="#888bb3"/>
+    </linearGradient>
+    <linearGradient id="display" x2=".78" y2="1">
+      <stop stop-color="#30345e"/>
+      <stop offset=".43" stop-color="#181e40"/>
+      <stop offset="1" stop-color="#0d1128"/>
+    </linearGradient>
+    <linearGradient id="row" x2=".16" y2="1">
+      <stop stop-color="#33395f"/>
+      <stop offset="1" stop-color="#232947"/>
+    </linearGradient>
+    <linearGradient id="purple">
+      <stop stop-color="#8275fc"/>
+      <stop offset="1" stop-color="#c9b2ff"/>
+    </linearGradient>
+    <linearGradient id="aqua">
+      <stop stop-color="#419de9"/>
+      <stop offset="1" stop-color="#74f3e5"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1=".64" y1="0" x2=".32" y2="1">
+      <stop stop-color="#c1c9ef"/>
+      <stop offset=".6" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#e3e6ff"/>
+    </linearGradient>
+    <linearGradient id="side" x1=".08" y1=".75" x2=".96" y2=".18">
+      <stop stop-color="#757eb9"/>
+      <stop offset=".53" stop-color="#a6addb"/>
+      <stop offset="1" stop-color="#848dc4"/>
+    </linearGradient>
+    <linearGradient id="front">
+      <stop stop-color="#b4bde7"/>
+      <stop offset=".05" stop-color="#f8fbff"/>
+      <stop offset=".3" stop-color="#ecf0ff"/>
+      <stop offset=".89" stop-color="#c6cdee"/>
+      <stop offset=".96" stop-color="#ecf2ff"/>
+      <stop offset="1" stop-color="#9ca6cf"/>
+    </linearGradient>
+    <radialGradient id="led" cx=".36" cy=".25" r=".8">
+      <stop stop-color="#ecfff9"/>
+      <stop offset=".44" stop-color="#74ffd5"/>
+      <stop offset="1" stop-color="#15c69f"/>
+    </radialGradient>
+    <filter id="shadow" x="-40%" y="-60%" width="190%" height="240%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="panel" d="M33 0 478 8Q510 9 510 41V257Q510 289 478 290L33 298Q0 299 0 266V33Q0 0 33 0Z"/>
+
+    <!-- Each VM has a display, two resource meters and a status lamp. -->
+    <g id="vm">
+      <rect width="270" height="47" rx="10" fill="url(#row)" stroke="#50587f" stroke-opacity=".65"/>
+      <g stroke="#cbd6ff" stroke-width="3" stroke-linejoin="round">
+        <rect x="15" y="12" width="28" height="19" rx="3" fill="#202849"/>
+        <path d="M29 31V36M21 36H37"/>
+      </g>
+      <path d="M63 16H211M63 31H211" stroke="#121932" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="244" cy="23.5" r="10" fill="#151b34"/>
+    </g>
+    <g id="online">
+      <circle r="8" fill="#53ffc9" filter="url(#glow)" opacity=".48"/>
+      <circle r="6.5" fill="url(#led)"/>
+    </g>
+
+    <!-- Rounded server enclosures viewed from above. -->
+    <g id="server">
+      <path d="M5 1 50-28Q56-32 67-31L190-18Q201-17 201-10V18Q201 25 195 29L154 55Q148 59 136 58L11 45Q0 44 0 35V9Q0 4 5 1Z" fill="url(#side)"/>
+      <path d="M3 4 148 18V56Q144 59 136 58L11 45Q0 44 0 35V9Q0 5 3 4Z" fill="url(#front)"/>
+      <path d="M5 1 50-28Q56-32 67-31L190-18Q206-16 196-9L154 18Q148 22 136 21L11 8Q-3 6 5 1Z" fill="url(#ceramic)" stroke="#eff4ff" stroke-width="1.5"/>
+      <path d="M3 6Q5 9 12 10L136 23Q147 24 154 20" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+      <g transform="matrix(1 .103 0 1 0 0)">
+        <rect x="12" y="15" width="121" height="23" rx="6" fill="#f7faff"/>
+        <rect x="12" y="14" width="121" height="23" rx="6" fill="#1b2040"/>
+        <path d="M24 21V30M32 21V30M40 21V30M48 21V30M56 21V30M64 21V30M72 21V30" stroke="#626d9e" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="104" cy="25" r="3.4" fill="#8f9cff"/>
+        <use href="#online" transform="translate(118 25) scale(.7)"/>
+      </g>
+      <path d="M164 25V39M171 21V35M178 17V31M185 13V27" stroke="#606a9c" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g transform="matrix(1 .056 -.055 1 184 46)">
+    <use href="#panel" x="-7" y="24" fill="#100a43" opacity=".64" filter="url(#shadow)"/>
+    <use href="#panel" x="-13" y="9" fill="url(#edge)" stroke="#262947" stroke-width="2"/>
+    <use href="#panel" x="-8" y="5" fill="url(#edge)"/>
+    <use href="#panel" fill="#161930" stroke="url(#bezel)" stroke-width="4"/>
+    <use href="#panel" transform="translate(10 10) scale(.961 .933)" fill="url(#display)" stroke="#050c21" stroke-width="3"/>
+    <path d="M4 67V33Q4 4 33 4L299 9" stroke="#fafaff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+    <!-- The host gauge surrounds a virtualized processor. -->
+    <g transform="translate(107 111)">
+      <circle r="70" stroke="#0d132e" stroke-width="19"/>
+      <g class="dial" stroke-width="15" stroke-linecap="round">
+        <path d="M-22 66A70 70 0 0 1-29-64" stroke="url(#aqua)"/>
+        <path d="M-10-69A70 70 0 0 1 58 39" stroke="url(#purple)"/>
+        <path d="M44 54A70 70 0 0 1-1 70" stroke="#414773"/>
+      </g>
+      <g stroke="#bdc7ff" stroke-width="5" stroke-linecap="round">
+        <path id="pins" d="M-15-35V-26M0-35V-26M15-35V-26M-15 35V26M0 35V26M15 35V26"/>
+        <use href="#pins" transform="rotate(90)"/>
+        <rect x="-25" y="-25" width="50" height="50" rx="8" fill="#3d4583"/>
+      </g>
+      <rect x="-13" y="-13" width="26" height="26" rx="3.5" fill="url(#purple)"/>
+    </g>
+    <g transform="translate(203 37)" stroke-linecap="round">
+      <use href="#vm"/>
+      <use href="#vm" y="59"/>
+      <use href="#vm" y="118"/>
+      <use href="#vm" y="177"/>
+      <path class="meter" d="M63 16H161M63 75H112M63 134H194M63 193H134" stroke="url(#purple)" stroke-width="8"/>
+      <path class="meter" d="M63 31H131M63 90H171M63 149H148M63 208H184" stroke="url(#aqua)" stroke-width="8"/>
+      <use href="#online" x="244" y="23.5"/>
+      <use href="#online" x="244" y="82.5"/>
+      <circle cx="244" cy="141.5" r="6.5" fill="#ffc18b"/>
+      <use href="#online" x="244" y="200.5"/>
+    </g>
+  </g>
+
+  <g transform="translate(102 273)">
+    <path d="M0 4 51-32 192-17 202 69 142 113 11 99Z" fill="#100838" opacity=".68" filter="url(#shadow)"/>
+    <use href="#server" y="47"/>
+    <path d="M6 43 155 50 198 22V35L149 66 6 52Z" fill="#171c41" opacity=".82"/>
+    <use href="#server"/>
+  </g>
+</svg>

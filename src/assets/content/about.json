@@ -1,8 +1,8 @@
 {
   "sectionLabel": "About me",
   "paragraphs": [
-    "As an application technician at ThreatLocker, I built a OneDrive tool to automate software installs, updates and file hashing. My team adopted it to speed up onboarding.",
-    "Today I build the security tools our teams use to manage computers, enforce policies and review audit logs. I work across the stack, from SQL Server queries and C# APIs to Angular interfaces."
+    "I work across the stack on features such as audit search. I write Elasticsearch queries, design ASP.NET Core endpoints and develop Angular views that help security teams investigate device activity.",
+    "In my own projects, I design services that work across multiple interfaces. My VM console and command-line tools share the same C# logic for monitoring hosts and running remote commands."
   ],
   "facts": [
     { "field": "location", "text": "{value}", "icon": "location-dot", "iconStyle": "solid" },

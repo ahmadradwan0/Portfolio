@@ -9,6 +9,14 @@
       "inHeader": true
     },
     {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/ahmadradwan98/",
+      "icon": "linkedin",
+      "iconStyle": "brands",
+      "inContact": true
+    },
+    {
       "key": "email",
       "label": "Email",
       "href": "mailto:{email}",

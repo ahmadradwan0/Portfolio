@@ -66,6 +66,12 @@ button[aria-expanded="true"] i { transform: rotate(180deg); }
   height: clamp(16.5rem, 28vw, 22.5rem);
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature:not(.open) .art:hover {
+    --art-play: live;
+  }
+}
+
 .feature h3 {
   margin-top: .875rem;
   font: 750 clamp(1.625rem, 3vw, 2.375rem)/1.15 var(--font-display);

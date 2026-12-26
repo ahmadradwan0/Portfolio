@@ -25,6 +25,7 @@ export interface HeroContent {
   primaryCta: HeroCta;
   secondaryCta: HeroCta;
   image: string;
+  motion?: 'circuit';
 }
 
 export interface NavItem {
@@ -109,6 +110,7 @@ export interface ProjectItem {
   tech?: string[];
   image?: string;
   featuredImage?: string;
+  motion?: 'live';
   icon?: string;
   iconStyle?: IconStyle;
   accent?: string;
@@ -119,7 +121,6 @@ export interface ProjectItem {
 export interface ProjectFeature {
   id: ProjectItem['id'];
   label: string;
-  tilt?: boolean;
 }
 
 export interface ProjectsContent {
@@ -171,6 +172,7 @@ export interface SocialLink {
   icon: string;
   iconStyle: IconStyle;
   inHeader?: boolean;
+  inContact?: boolean;
 }
 
 export interface SocialContent {

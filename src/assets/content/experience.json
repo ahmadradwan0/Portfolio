@@ -1,6 +1,6 @@
 {
   "sectionLabel": "Experience",
-  "responsibilitiesLabel": "Responsibilities",
+  "responsibilitiesLabel": "Technical contributions",
   "jobs": [
     {
       "title": "Full Stack Developer",
@@ -9,11 +9,11 @@
       "period": "Current",
       "type": "Full-time",
       "bullets": [
-        "I build an internal security portal that manages computers, enforces policies and tracks activity across thousands of organizations.",
-        "Develop Angular and TypeScript interfaces and the C# and ASP.NET Core APIs behind them.",
-        "Optimize SQL Server stored procedures and Elasticsearch queries for large volumes of audit and telemetry data.",
-        "Build console applications and REST APIs to automate internal workflows and connect with Okta and Azure AD.",
-        "Refactor existing code to keep controllers small and separate data access from application logic."
+        "Ship new features and time-sensitive fixes for ThreatLocker’s multi-tenant security portal in short release cycles.",
+        "Develop device management and policy enforcement features in Angular and TypeScript, backed by C# and ASP.NET Core APIs.",
+        "Design SQL Server stored procedures and Elasticsearch aggregations for high-volume audit and telemetry data.",
+        "Integrate Okta and Azure AD with internal services and automate workflows with C# console applications.",
+        "Trace production issues across the Angular client, .NET services and SQL Server to identify the cause and deliver a fix."
       ]
     },
     {
@@ -23,11 +23,10 @@
       "period": "",
       "type": "Full-time",
       "bullets": [
-        "I tested and packaged applications so customers could allow trusted software to run on managed devices.",
-        "Collected file hashes and validated application definitions for customers to reuse across their organizations.",
-        "Built a OneDrive tool that automated application installs, updates, removal and file hashing. The application team adopted it to speed up onboarding.",
-        "Managed remote installations using ManageEngine Remote Access Plus, TeamViewer Tensor, Atera, Datto RMM and NinjaOne.",
-        "Diagnosed Windows, macOS and network issues during onboarding and documented edge cases for the product team."
+        "Developed a OneDrive automation tool that the application team adopted to shorten software onboarding.",
+        "Automated installation, updates, removal and file hashing across application versions.",
+        "Validated file hashes and packaged reusable application definitions for customers’ allowlists.",
+        "Reproduced installation failures on Windows and macOS and documented edge cases for the product team."
       ]
     }
   ]

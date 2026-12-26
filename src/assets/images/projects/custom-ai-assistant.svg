@@ -1,0 +1,135 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #wave {
+        animation-name: var(--art-play, none);
+        animation-duration: 1450ms;
+        animation-timing-function: linear;
+      }
+    }
+
+    /* Animate the endpoints, keeping round caps and both glow layers in sync. */
+    @keyframes live {
+      12.5% { d: path("M-108-4V4 M-90-13V13 M-72-31V31 M-54-50V50 M-36-29V29 M-18-13V13 M0-34V34 M18-61V61 M36-45V45 M54-20V20 M72-22V22 M90-15V15 M108-9V9"); }
+      25% { d: path("M-108-14V14 M-90-15V15 M-72-14V14 M-54-32V32 M-36-45V45 M-18-40V40 M0-27V27 M18-27V27 M36-37V37 M54-40V40 M72-30V30 M90-10V10 M108-6V6"); }
+      37.5% { d: path("M-108-11V11 M-90-28V28 M-72-32V32 M-54-18V18 M-36-14V14 M-18-39V39 M0-59V59 M18-42V42 M36-14V14 M54-16V16 M72-33V33 M90-28V28 M108-11V11"); }
+      50% { d: path("M-108-7V7 M-90-9V9 M-72-31V31 M-54-48V48 M-36-33V33 M-18-11V11 M0-23V23 M18-52V52 M36-51V51 M54-22V22 M72-8V8 M90-16V16 M108-18V18"); }
+      62.5% { d: path("M-108-17V17 M-90-17V17 M-72-10V10 M-54-24V24 M-36-49V49 M-18-50V50 M0-25V25 M18-15V15 M36-33V33 M54-46V46 M72-31V31 M90-10V10 M108-7V7"); }
+      75% { d: path("M-108-9V9 M-90-24V24 M-72-33V33 M-54-27V27 M-36-16V16 M-18-32V32 M0-54V54 M18-49V49 M36-21V21 M54-16V16 M72-31V31 M90-24V24 M108-9V9"); }
+      87.5% { d: path("M-108-5V5 M-90-12V12 M-72-30V30 M-54-50V50 M-36-31V31 M-18-13V13 M0-32V32 M18-60V60 M36-46V46 M54-21V21 M72-22V22 M90-14V14 M108-9V9"); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="ground">
+      <stop stop-color="#04394e" stop-opacity=".52"/>
+      <stop offset=".48" stop-color="#05455b" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#0a5970" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".14" y1=".05" x2=".77" y2="1">
+      <stop stop-color="#fcffff"/>
+      <stop offset=".25" stop-color="#81fff3"/>
+      <stop offset=".44" stop-color="#117b9f"/>
+      <stop offset=".7" stop-color="#03284d"/>
+      <stop offset=".87" stop-color="#92e7ff"/>
+      <stop offset="1" stop-color="#45ffe7"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".34" cy=".22" r=".8">
+      <stop stop-color="#d5fffb"/>
+      <stop offset=".26" stop-color="#3de0d6"/>
+      <stop offset=".5" stop-color="#058eab"/>
+      <stop offset=".72" stop-color="#033764"/>
+      <stop offset=".87" stop-color="#133d85"/>
+      <stop offset=".96" stop-color="#627ff2"/>
+      <stop offset="1" stop-color="#64eefa"/>
+    </radialGradient>
+    <radialGradient id="core" cx=".52" cy=".5" r=".5">
+      <stop stop-color="#061c44"/>
+      <stop offset=".56" stop-color="#05254d"/>
+      <stop offset=".75" stop-color="#073c68" stop-opacity=".91"/>
+      <stop offset=".9" stop-color="#086485" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#1da1a4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="caustic" x1=".1" y1=".58" x2="1" y2=".35">
+      <stop stop-color="#72fff3" stop-opacity=".08"/>
+      <stop offset=".25" stop-color="#28e9fe" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#6f77fc" stop-opacity=".75"/>
+      <stop offset=".83" stop-color="#54e8ff"/>
+      <stop offset="1" stop-color="#85fff7" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="cap" x1=".38" y1="0" x2=".54" y2=".95">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".23" stop-color="#b6ffff" stop-opacity=".52"/>
+      <stop offset=".69" stop-color="#85ecff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#92e7ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#64fff0"/>
+      <stop offset=".24" stop-color="#defff9"/>
+      <stop offset=".59" stop-color="#fff"/>
+      <stop offset=".84" stop-color="#c0ffff"/>
+      <stop offset="1" stop-color="#65edff"/>
+    </linearGradient>
+    <linearGradient id="orbit">
+      <stop stop-color="#3c93b4"/>
+      <stop offset=".03" stop-color="#e3ffff"/>
+      <stop offset=".17" stop-color="#8bdcd8"/>
+      <stop offset=".4" stop-color="#f7ffff"/>
+      <stop offset=".63" stop-color="#a2ebff"/>
+      <stop offset=".84" stop-color="#e4fffc"/>
+      <stop offset=".96" stop-color="#75cedb"/>
+      <stop offset="1" stop-color="#c7ffff"/>
+    </linearGradient>
+    <radialGradient id="satellite" cx=".34" cy=".21" r=".8">
+      <stop stop-color="#fff"/>
+      <stop offset=".32" stop-color="#e8ffff"/>
+      <stop offset=".65" stop-color="#a9e3ef"/>
+      <stop offset=".88" stop-color="#548ab8"/>
+      <stop offset="1" stop-color="#8df9fa"/>
+    </radialGradient>
+    <filter id="bloom" x="-45%" y="-65%" width="190%" height="230%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="soft" x="-25%" y="-40%" width="150%" height="180%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <clipPath id="sphere"><circle r="162"/></clipPath>
+    <clipPath id="visibleOrbit">
+      <path clip-rule="evenodd" d="M-315-180H315V110H-315ZM-165 0A165 165 0 0 1 165 0Z"/>
+    </clipPath>
+    <path id="wave" d="M-108-3V3M-90-14V14M-72-30V30M-54-51V51M-36-28V28M-18-14V14M0-39V39M18-65V65M36-42V42M54-19V19M72-30V30M90-13V13M108-3V3"/>
+  </defs>
+
+  <ellipse cx="411" cy="381" rx="217" ry="28" fill="url(#ground)"/>
+  <g transform="translate(400 211)">
+    <circle r="163" fill="url(#glass)" stroke="url(#rim)" stroke-width="4"/>
+    <circle cx="-1" cy="-2" r="160" fill="url(#core)"/>
+    <g clip-path="url(#sphere)">
+      <!-- Refraction along the lower edge of the glass. -->
+      <path d="M-168-6C-128 119 33 142 121 37Q149 4 158-59C178 30 137 152 10 168Q-144 165-168-6Z"
+            fill="url(#caustic)" opacity=".75" filter="url(#bloom)"/>
+      <path d="M-155 8C-123 118-57 118 5 135C65 152 136 66 156 11 126 211-148 207-155 8Z" fill="url(#caustic)"/>
+      <path d="M-146 40C-95 179 114 186 154-17C161 52 94 170-13 156Q-113 145-146 40Z" fill="#79fff5" opacity=".67" filter="url(#soft)"/>
+      <path d="M-146-8C-153-75-87-159 3-155Q99-154 136-77C80-136 6-95-59-47Q-136 15-146-8Z" fill="url(#cap)"/>
+      <path d="M-130-60C-111-120-47-150-3-145C-41-133-81-115-107-74Q-130-39-130-60Z" fill="#f6ffff" opacity=".87" filter="url(#soft)"/>
+      <path d="M-131-65Q-100-127-31-141M85-122Q118-101 134-67" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".74"/>
+      <path d="M125-92Q178-11 124 77Q161-12 125-92Z" fill="#81fff2" opacity=".84" filter="url(#soft)"/>
+      <path d="M-145-17C-152 56-106 118-34 146Q-154 126-145-17Z" fill="#97fff9" opacity=".5"/>
+      <circle r="158" stroke="#ccfff9" stroke-width="1.7" opacity=".61"/>
+      <path d="M-296 0A296 88 0 0 0 296 0" transform="translate(0 9) rotate(-15)" stroke="#041f52" stroke-width="15" opacity=".56" filter="url(#soft)"/>
+    </g>
+
+    <g transform="translate(0 -7)" stroke-linecap="round">
+      <use href="#wave" stroke="#00ffdf" stroke-width="20" opacity=".44" filter="url(#bloom)"/>
+      <use href="#wave" stroke="#1bfde6" stroke-width="15" opacity=".65" filter="url(#soft)"/>
+      <use href="#wave" stroke="url(#signal)" stroke-width="12.5"/>
+    </g>
+
+    <!-- Only the near half of the orbit passes in front of the lens. -->
+    <g transform="rotate(-15)" clip-path="url(#visibleOrbit)">
+      <ellipse rx="296" ry="88" stroke="#125379" stroke-width="13" opacity=".7"/>
+      <ellipse rx="296" ry="88" stroke="url(#orbit)" stroke-width="10"/>
+      <ellipse cy="-2.5" rx="296" ry="88" stroke="#fff" stroke-width="2.8" opacity=".93"/>
+      <circle cx="-223" cy="58" r="19" fill="url(#satellite)" stroke="#e0fffe" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

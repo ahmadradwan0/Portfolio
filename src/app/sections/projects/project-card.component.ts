@@ -69,7 +69,6 @@ export class ProjectCardComponent {
 
     // A second click reverses from the artwork's current position.
     card.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
-    poster.style.removeProperty('--tilt');
     this.expanded.update(open => !open);
     this.changeDetector.detectChanges();
     const trigger = this.trigger().nativeElement;
@@ -89,7 +88,7 @@ export class ProjectCardComponent {
 
     const duration = 570;
     const easing = 'cubic-bezier(.22,.78,.22,1)';
-    // Animate the frame dimensions so object-fit preserves the illustration's proportions.
+    // Resizing the frame lets the illustration keep its natural proportions.
     poster.animate([
       {
         left: (before.left - after.left) + 'px',

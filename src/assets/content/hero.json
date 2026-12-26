@@ -1,8 +1,8 @@
 {
-  "availabilityBadge": "Available for work",
+  "availabilityBadge": "Open to opportunities",
   "headlineLine1": "Full Stack",
   "headlineLine2": "Developer.",
-  "bio": "I’m {name}. At ThreatLocker, I build tools for managing devices and security policies with C#, .NET, Angular, and SQL Server.",
+  "bio": "I develop endpoint security features in .NET and Angular for ThreatLocker’s platform, which serves thousands of organizations.",
   "primaryCta": {
     "label": "View projects",
     "href": "#projects"
@@ -11,5 +11,6 @@
     "label": "Get in touch",
     "href": "#contact"
   },
-  "image": "assets/images/software-stack.webp"
+  "image": "assets/images/software-stack.webp",
+  "motion": "circuit"
 }

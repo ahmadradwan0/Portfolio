@@ -1,0 +1,149 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 472" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .candles rect {
+        animation-name: var(--art-play, none);
+        animation-duration: 560ms;
+        animation-delay: calc(70ms * var(--column));
+        animation-timing-function: ease-in-out;
+      }
+    }
+
+    /* Keep both ends of the fixed wicks visible throughout each move. */
+    @keyframes live {
+      50% { transform: translateY(var(--travel, -8px)); filter: brightness(1.3); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="aluminum">
+      <stop stop-color="#6987b7"/>
+      <stop offset=".035" stop-color="#c8ddf7"/>
+      <stop offset=".08" stop-color="#f4faff"/>
+      <stop offset=".22" stop-color="#b4cbee"/>
+      <stop offset=".65" stop-color="#7691c4"/>
+      <stop offset=".87" stop-color="#d3e5ff"/>
+      <stop offset=".945" stop-color="#8ba7d5"/>
+      <stop offset=".982" stop-color="#425e9d"/>
+      <stop offset="1" stop-color="#6385bf"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#fbfeff"/>
+      <stop offset=".29" stop-color="#b0d0ff"/>
+      <stop offset=".49" stop-color="#f5fbff"/>
+      <stop offset=".8" stop-color="#8caadf"/>
+      <stop offset="1" stop-color="#ddeeff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".1" x2=".82" y2="1">
+      <stop stop-color="#213c78"/>
+      <stop offset=".38" stop-color="#112655"/>
+      <stop offset=".8" stop-color="#091938"/>
+      <stop offset="1" stop-color="#102453"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1=".06" x2=".83" y2=".45">
+      <stop stop-color="#d6edff" stop-opacity=".23"/>
+      <stop offset=".42" stop-color="#a4ccff" stop-opacity=".035"/>
+      <stop offset=".43" stop-color="#aedfff" stop-opacity=".07"/>
+      <stop offset=".68" stop-color="#9bc8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".28" y2="1">
+      <stop stop-color="#adfff1"/>
+      <stop offset=".18" stop-color="#56f3d3"/>
+      <stop offset=".82" stop-color="#27dbbd"/>
+      <stop offset="1" stop-color="#0cb9ac"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".28" y2="1">
+      <stop stop-color="#ffc9ac"/>
+      <stop offset=".19" stop-color="#ff947f"/>
+      <stop offset=".82" stop-color="#ff706f"/>
+      <stop offset="1" stop-color="#ed5364"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1=".06" x2="1" y2=".35">
+      <stop stop-color="#d5e5ff"/>
+      <stop offset=".45" stop-color="#fff"/>
+      <stop offset=".78" stop-color="#f3f8ff"/>
+      <stop offset="1" stop-color="#d4e3ff"/>
+    </linearGradient>
+    <linearGradient id="curl" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".35" stop-color="#ebf3ff"/>
+      <stop offset="1" stop-color="#91ade0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="relief" x="-15%" y="-25%" width="135%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="4"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="case" d="M36 9 480-10C502-11 520 6 520 28V290C520 312 502 329 480 328L36 310C16 309 0 293 0 273V46C0 26 16 10 36 9Z"/>
+    <path id="face" d="M37 21 480 2C495 1 508 13 508 28V290C508 305 495 317 480 316L37 298C23 298 12 287 12 273V46C12 32 23 22 37 21Z"/>
+  </defs>
+
+  <!-- An oblique glass chart mounted in a milled aluminum housing. -->
+  <g transform="matrix(1 -.112 .068 1 28 90)">
+    <use href="#case" x="15" y="33" fill="#04194f" opacity=".52" filter="url(#shadow)"/>
+    <path fill="url(#aluminum)" stroke="#334f8f" stroke-width="1.5"
+          d="M10 298 510 2 524 18C530 25 534 34 534 44V306C534 328 516 345 494 344L50 326Q34 325 23 313Z"/>
+    <use href="#case" x="9" y="10" fill="#36599d"/>
+    <use href="#case" x="7" y="8" fill="#a3c9ff"/>
+    <use href="#case" x="5" y="6" fill="url(#aluminum)"/>
+    <use href="#case" fill="url(#rim)" stroke="#e6f5ff" stroke-width="1.6"/>
+    <use href="#face" stroke="#395381" stroke-width="7"/>
+    <use href="#face" fill="url(#glass)" stroke="#0a1735" stroke-width="4"/>
+    <use href="#face" fill="url(#reflection)" stroke="#a2cfff" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M37 14 328 1.5M5 94V46Q5 18 32 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- The grid opens slightly toward the near edge of the glass. -->
+    <g stroke="#9fcaff" stroke-width="1.4">
+      <path opacity=".17" d="M37 73 485 57M37 119 485 111M37 165H485M78 45V274M146 42V277M216 39V280M288 36V283M363 33V286M440 30V289"/>
+      <path opacity=".35" d="M37 212 485 220"/>
+    </g>
+
+    <!-- Price ranges and aligned volume bars. -->
+    <g stroke-linecap="round" stroke-width="4">
+      <path stroke="#61f5dc" d="M45 115V174M112 114V181M146 69V156M181 46V112M288 115V168M363 75V149M401 43V108"/>
+      <path stroke="#ff9787" d="M78 120V190M216 53V132M252 100V181M325 112V160M440 29V92M480 61V121"/>
+    </g>
+    <g class="candles" filter="url(#relief)" stroke-width="1.3" stroke-opacity=".66">
+      <g fill="url(#mint)" stroke="#acffed">
+        <rect x="36" y="131" width="18" height="26" rx="3" style="--column: 0"/>
+        <rect x="103" y="133" width="18" height="35" rx="3" style="--column: 2"/>
+        <rect x="137" y="85" width="18" height="52" rx="3" style="--column: 3"/>
+        <rect x="172" y="65" width="18" height="26" rx="3" style="--column: 4; --travel: 8px"/>
+        <rect x="278" y="127" width="20" height="28" rx="3" style="--column: 7; --travel: 8px"/>
+        <rect x="353" y="88" width="20" height="50" rx="3" style="--column: 9"/>
+        <rect x="391" y="56" width="20" height="32" rx="3" style="--column: 10; --travel: 8px"/>
+      </g>
+      <g fill="url(#coral)" stroke="#ffb3a3">
+        <rect x="69" y="137" width="18" height="33" rx="3" style="--column: 1; --travel: 8px"/>
+        <rect x="207" y="71" width="18" height="42" rx="3" style="--column: 5"/>
+        <rect x="242" y="111" width="20" height="43" rx="3" style="--column: 6"/>
+        <rect x="315" y="125" width="20" height="16" rx="3" style="--column: 8"/>
+        <rect x="430" y="49" width="20" height="28" rx="3" style="--column: 11"/>
+        <rect x="470" y="75" width="20" height="22" rx="3" style="--column: 12"/>
+      </g>
+    </g>
+    <g opacity=".72" stroke-width="18">
+      <path stroke="#57c9e5" d="M45 250V272M112 246V275M146 226V277M181 239V278M288 257V283M363 232V286M401 244V288"/>
+      <path stroke="#a39eff" d="M78 237V274M216 252V280M252 232V281M325 264V284M440 257V289M480 242V291"/>
+    </g>
+  </g>
+
+  <!-- A curled paper trade slip casts a soft shadow across the lower corner. -->
+  <g transform="translate(492 260) rotate(13)">
+    <path d="M-4 20Q-4 0 17 0H107Q125 0 125 20L115 144H0Q11 110 0 76Z" transform="translate(3 13)"
+          fill="#041031" opacity=".56" filter="url(#shadow)"/>
+    <path d="M78 0H105Q128 0 128 27H78Z" fill="#8fabde"/>
+    <path d="M0 26Q0 0 22 0H106Q89 2 97 38C103 66 121 102 110 149L99 142 89 150 78 143 68 151 57 144 47 152 36 145 26 153 15 146 5 154C16 105 0 70 0 26Z"
+          fill="url(#paper)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0 26Q0 0 22 0H106Q91 2 95 26Z" fill="url(#curl)"/>
+    <path d="M0 26H95" stroke="#bed3f5" stroke-width="1.5"/>
+    <path d="M14 114H106" stroke="#95aed8" stroke-width="2.4" stroke-dasharray="5 5"/>
+    <g stroke="#2858d9" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 56H75L62 44M75 56 64 68"/>
+      <path d="M83 84H34L47 96M34 84 45 72"/>
+    </g>
+  </g>
+</svg>

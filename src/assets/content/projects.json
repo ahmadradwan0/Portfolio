@@ -11,53 +11,53 @@
   "demoLabel": "Live demo",
   "fallbackIcon": "code",
   "featured": {
-    "id": "chess",
-    "label": "Featured project",
-    "tilt": true
+    "id": "trading-bot",
+    "label": "Featured project"
   },
   "items": [
     {
-      "id": "cli-tools",
-      "title": "CLI Custom Tools Framework",
+      "id": "vm-control-center",
+      "title": "VM & Container Control Center",
       "categories": ["C# / .NET"],
-      "summary": "A modular command line for chaining internal tools into repeatable workflows.",
-      "description": "I built a C# framework so our team could combine small command-line tools without starting a new project for each workflow. Developers can plug in a new command, customize how it runs and chain it with existing commands.",
-      "overview": "I built a C# framework that lets our team reuse command-line tools across workflows.",
-      "features": "Developers can add commands, configure them and chain them in any order.",
-      "panelColors": ["#9484ef", "#806ee4", "#6651cd", "#4939a9"],
-      "image": "assets/images/projects/terminal.webp",
-      "icon": "terminal",
-      "tech": ["C#", ".NET", "CLI"]
+      "summary": "An Angular console for tracking CPU, memory and disk usage across Proxmox VMs and LXC containers.",
+      "description": "The Angular console tracks CPU, memory and disk usage across Proxmox VMs and LXC containers. Its ASP.NET Core API shares C# services with the CLI. Operators can investigate failed tasks, review stale backups and run predefined commands over SSH.",
+      "overview": "The ASP.NET Core API and CLI share C# services for Proxmox queries and SSH commands.",
+      "features": "Alerts flag failed tasks and stale backups. Operators can run predefined actions.",
+      "panelColors": ["#aaa5fa", "#8074e5", "#6354c8", "#40328e"],
+      "image": "assets/images/projects/vm-control-center.svg",
+      "motion": "live",
+      "icon": "server",
+      "tech": ["Angular", ".NET", "Proxmox"]
     },
     {
-      "id": "chess",
-      "title": "Chess Game Engine",
-      "categories": ["Angular"],
-      "summary": "A responsive chessboard backed by a C# engine that validates every move.",
-      "description": "I split the game into three steps so the interface and the chess rules can evolve independently.",
+      "id": "trading-bot",
+      "title": "Trading Bot",
+      "categories": ["C# / .NET"],
+      "summary": "A .NET engine for backtesting crypto strategies, paper trading and live order execution.",
+      "description": "Exchange adapters separate strategy logic from order execution. The same indicators and scoring rules run against historical and live market data.",
       "steps": [
-        { "title": "Pick a move", "description": "Angular captures the player’s selection." },
-        { "title": "Check the rules", "description": "C# generates legal moves for the position." },
-        { "title": "Update the board", "description": "The engine updates the game state and Angular renders it." }
+        { "title": "Backtesting", "description": "The simulator replays historical prices and applies trading fees and slippage to each fill." },
+        { "title": "Risk controls", "description": "The same limits per trade and per asset apply to simulated and live orders." },
+        { "title": "Audit and recovery", "description": "The bot records each cycle in a single SQLite transaction and resumes unfinished audits after a restart." }
       ],
-      "image": "assets/images/projects/chess.webp",
-      "featuredImage": "assets/images/projects/chess-feature.svg",
-      "icon": "chess-knight",
-      "tech": ["C#", "Angular", "TypeScript"],
-      "github": "https://github.com/ahmadradwan0/Chess-Game"
+      "image": "assets/images/projects/trading-bot.svg",
+      "motion": "live",
+      "icon": "chart-line",
+      "tech": ["C#", ".NET 10", "SQLite"]
     },
     {
-      "id": "onedrive",
-      "title": "OneDrive App Automation",
+      "id": "custom-ai-assistant",
+      "title": "Custom AI Assistant",
       "categories": ["C# / .NET"],
-      "summary": "An automated workflow for installing, updating and verifying applications.",
-      "description": "I built a tool that uses OneDrive to coordinate application installs, removals, updates and file hashing. The application team adopted it to cut down on manual steps when onboarding new software.",
-      "overview": "Our application team adopted my OneDrive tool to speed up software onboarding.",
-      "features": "The tool installs, updates and removes apps. It also hashes files for verification.",
-      "panelColors": ["#d7eeff", "#afd7f8", "#92c7f2", "#528fd2"],
-      "image": "assets/images/projects/cloud.webp",
-      "icon": "cloud",
-      "tech": ["C#", "PowerShell", "OneDrive API"]
+      "summary": "A conversational AI service in development for web chat, Telegram and phone calls.",
+      "description": "Web, Telegram and phone clients share a .NET service that processes text and transcribed speech. It ranks facts stored in SQLite by keyword match and semantic similarity, then generates a text or voice reply.",
+      "overview": "A shared .NET service processes text and transcribed speech from all three interfaces.",
+      "features": "The service ranks facts stored in SQLite by keyword match and semantic similarity.",
+      "panelColors": ["#c8f7ef", "#81dace", "#49b7ba", "#157483"],
+      "image": "assets/images/projects/custom-ai-assistant.svg",
+      "motion": "live",
+      "icon": "microphone",
+      "tech": [".NET", "ONNX", "SQLite"]
     }
   ]
 }

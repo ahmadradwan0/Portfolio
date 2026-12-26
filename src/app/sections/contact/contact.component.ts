@@ -3,6 +3,7 @@ import {
   afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
 import { ContentService } from '../../core/services/content.service';
+import { SocialLinksComponent } from '../../shared/components/social-links/social-links.component';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -10,6 +11,7 @@ type CopyState = 'idle' | 'copied' | 'failed';
 @Component({
   selector: 'app-contact',
   standalone: true,
+  imports: [SocialLinksComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

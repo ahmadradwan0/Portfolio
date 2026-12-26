@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone,
-  afterNextRender, inject, input, linkedSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, linkedSignal } from '@angular/core';
 import { hasText } from '../../core/models/content-checks';
 import { ProjectFeature, ProjectItem } from '../../core/models/content.model';
 
@@ -15,7 +12,15 @@ import { ProjectFeature, ProjectItem } from '../../core/models/content.model';
   },
   template: `
     @if (image(); as src) {
-      <img [src]="src" alt="" loading="lazy" (error)="image.set(undefined)">
+      @if (live() !== 'off') {
+        <svg class="cover" focusable="false" [style.opacity]="live() === 'ready' ? 1 : 0">
+          <use #drawing [attr.href]="src + '#artwork'" width="100%" height="100%"
+               (load)="checkDrawing(drawing)" (error)="live.set('off')" />
+        </svg>
+      }
+      @if (live() !== 'ready') {
+        <img class="cover" [src]="src" alt="" loading="lazy" (error)="image.set(undefined)">
+      }
     } @else {
       <i [class]="iconClass()"></i>
     }
@@ -32,36 +37,16 @@ export class ProjectArtworkComponent {
     return this.feature() && hasText(featuredImage) ? featuredImage.trim() : image?.trim();
   });
 
-  private readonly scene = inject(ElementRef<HTMLElement>);
-  private readonly zone = inject(NgZone);
-  private readonly destroyRef = inject(DestroyRef);
+  readonly live = linkedSignal<'off' | 'pending' | 'ready'>(() => {
+    const src = this.image();
+    const { motion, image } = this.project();
+    if (motion !== 'live' || !src || src !== image?.trim()) return 'off';
+    return /^assets\/images\/(?:[\w-]+\/)*[\w.-]+\.svg$/i.test(src) ? 'pending' : 'off';
+  });
 
-  constructor() {
-    afterNextRender(() => {
-      if (this.feature()?.tilt === true && this.image()) {
-        this.zone.runOutsideAngular(() => this.trackPointer(this.scene.nativeElement));
-      }
-    });
-  }
-
-  private trackPointer(scene: HTMLElement): void {
-    const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const controller = new AbortController();
-    const options = { passive: true, signal: controller.signal };
-    const reset = () => scene.style.removeProperty('--tilt');
-
-    // Measure the stationary frame. Only the illustration receives the transform.
-    scene.addEventListener('pointermove', event => {
-      if (!motion.matches || event.pointerType !== 'mouse' || scene.getAnimations().length) return;
-      const rect = scene.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width * 2 - 1;
-      const y = (event.clientY - rect.top) / rect.height * 2 - 1;
-      const scale = 4 / Math.max(1, Math.hypot(x, y));
-      scene.style.setProperty('--tilt', `translateY(-3px) rotateX(${-scale * y}deg) rotateY(${scale * x}deg)`);
-    }, options);
-    scene.addEventListener('pointerleave', reset, options);
-    scene.addEventListener('pointercancel', reset, options);
-    motion.addEventListener('change', reset, options);
-    this.destroyRef.onDestroy(() => controller.abort());
+  // A valid SVG file can still lack #artwork. Keep the image until the fragment renders.
+  checkDrawing(drawing: Element): void {
+    const { width, height } = drawing.getBoundingClientRect();
+    this.live.set(width && height ? 'ready' : 'off');
   }
 }

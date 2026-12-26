@@ -49,8 +49,16 @@
 
   @if (hero().image && !imageFailed()) {
     <div class="artwork">
-      <img [src]="hero().image" alt="" width="1254" height="1254" fetchpriority="high"
-           (error)="imageFailed.set(true)">
+      <div class="stack">
+        <img [src]="hero().image" alt="" width="1254" height="1254" fetchpriority="high"
+             (error)="imageFailed.set(true)">
+        @if (hero().motion === 'circuit') {
+          <svg class="trace" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M247 461 112 519Q57 545 120 573L567 771Q624 797 686 771L1130 578Q1201 547 1130 518L993 465" />
+            <path pathLength="1" stroke-width="6" d="M183 716 564 888Q623 914 685 887L1103 701" />
+          </svg>
+        }
+      </div>
     </div>
   }
 </section>
