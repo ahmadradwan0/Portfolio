@@ -5,7 +5,8 @@ Save assets in this folder. JSON paths start with `assets/images/`. Match the fi
 | Use | JSON field | Current file or format |
 | --- | --- | --- |
 | Hero | `hero.json` → `image` | `assets/images/software-stack.webp`. Use square artwork. Clear the path to hide it. |
-| Project cover | `projects.json` → `items[].image` | `assets/images/projects/terminal.webp`, `chess.webp` and `cloud.webp` in the same folder. Cards center-crop to 16:9. |
+| Project cover | `projects.json` → `items[].image` | `assets/images/projects/terminal.webp`, `chess.webp` and `cloud.webp` in the same folder. Use 16:9 to fill the frame. Other proportions fit without cropping. |
+| Featured artwork | `projects.json` → `items[].featuredImage` | `assets/images/projects/chess-feature.svg`. Transparent artwork shows the blue background. Leave the field out to use the standard cover. |
 | Social preview | `meta.json` → `ogImage` | Uses the hero artwork. Set a separate path or absolute URL for a dedicated sharing image. |
 | Header logo | `profile.json` → `logo` | `favicon.svg` comes from `public/favicon.svg`, which also supplies the browser icon. |
 

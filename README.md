@@ -9,7 +9,7 @@ Edit the nine JSON files in [src/assets/content](src/assets/content) for copy, l
 | [profile.json](src/assets/content/profile.json) | Name, email, location, years of experience, logo, résumé and footer copyright. `{year}` and `{name}` fill in automatically. |
 | [hero.json](src/assets/content/hero.json) | Badge, headline, bio with `{name}`, artwork and both buttons. Clear a button’s `href` to hide it. |
 | [nav.json](src/assets/content/nav.json) | Header links, menu, skip link, theme and back-to-top labels. Reorder or remove links in `items`. |
-| [projects.json](src/assets/content/projects.json) | Cards, filters, detail dialog and fallback icon. |
+| [projects.json](src/assets/content/projects.json) | Cards, filters, inline details and fallback icon. |
 | [about.json](src/assets/content/about.json) | Paragraphs, facts using `{value}` from the profile, tabs and their lists. |
 | [experience.json](src/assets/content/experience.json) | Jobs and responsibilities. The first bullet is visible initially. Extra bullets expand. A blank `period` hides the date. |
 | [contact.json](src/assets/content/contact.json) | Email and copy labels, Formspree endpoint, fields and feedback. |
@@ -18,9 +18,17 @@ Edit the nine JSON files in [src/assets/content](src/assets/content) for copy, l
 
 ## Replace a project
 
-1. Edit an object in `projects.json` → `items`, or duplicate one with a unique `id`. Update `title`, the short card `summary` and the full dialog `description`.
-2. Use arrays of strings for `categories` (filters) and `tech` (tools in the dialog). Omitting either field works like `[]`. Projects without categories appear under All. Filters appear only when they narrow the list. An empty `items` array shows `emptyLabel`.
+1. Edit an object in `projects.json` → `items`, or duplicate one with a unique `id`. Set `title`, the short card `summary` and the expanded `description`. To add numbered steps, use a `steps` array of objects with `title` and `description`. Omit it for plain text.
+2. Use arrays of strings for `categories` (filters) and `tech` (badges). Omitting either field works like `[]`. Projects without categories appear under All. Filters appear only when they narrow the list. An empty `items` array shows `emptyLabel`.
 3. Set a 16:9 `image` path or an `icon`. The shared `fallbackIcon` covers missing artwork and icons. Add full HTTP or HTTPS URLs for `github` and `demo` or omit them to hide the links.
+
+For regular desktop cards, write one short sentence each for `overview` and `features`. Edit their shared headings in `overviewLabel` and `featuresLabel` at the top of `projects.json`. Narrow cards and cards missing either sentence use the full description. Optional `panelColors` takes two or more `#RRGGBB` colors for the artwork gradient.
+
+### Feature a project
+
+In `projects.json`, set `featured.id` to an existing project’s `id` and `featured.label` to its heading. Set `featured.tilt` to `false` for a still image. Remove the `featured` object to restore the standard grid. The top-level `detailsLabel` and `closeLabel` control the expand and collapse buttons.
+
+For a transparent illustration over the blue background, set `featuredImage` on that project. If omitted, the feature uses its usual `image`. The standard card keeps its original cover when another project is featured.
 
 ## Section keys and optional details
 

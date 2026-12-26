@@ -36,7 +36,8 @@ export const contentChecks = {
 
   projects(data: ProjectsContent) {
     const labels = [data.allLabel, data.filtersLabel, data.emptyLabel, data.sourceLabel, data.demoLabel];
-    if (!strings(labels) || ![data.sectionLabel, data.fallbackIcon, data.closeLabel].every(hasText)) return false;
+    const required = [data.sectionLabel, data.fallbackIcon, data.detailsLabel, data.closeLabel];
+    if (!strings(labels) || !required.every(hasText)) return false;
     return Array.isArray(data.items) && data.items.every(item => {
       if (!item || !(hasText(item.id) || typeof item.id === 'number')) return false;
       const details = [item.image, item.icon, item.iconStyle, item.accent, item.github, item.demo];

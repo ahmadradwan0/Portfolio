@@ -1,0 +1,126 @@
+@let item = project();
+@if (item.feature; as feature) {
+  <div #sheet class="sheet feature" [class.open]="expanded()">
+    <div class="visual">
+      <div class="art">
+        <app-project-artwork #poster [project]="item" [feature]="feature" [iconClass]="item.iconClass" />
+      </div>
+      <ng-container [ngTemplateOutlet]="badges" />
+    </div>
+
+    <div class="copy">
+      <header>
+        <p class="kicker">{{ feature.label }}</p>
+        <h3 [id]="'project-title-' + index()">{{ item.title }}</h3>
+      </header>
+      <p class="summary" [hidden]="expanded()" [id]="'project-summary-' + index()">{{ item.summary }}</p>
+      <div class="story" [id]="'project-detail-' + index()" [hidden]="!expanded()">
+        <ng-container [ngTemplateOutlet]="description" />
+      </div>
+      <div class="actions">
+        <ng-container [ngTemplateOutlet]="toggleButton" />
+        @if (expanded()) {
+          <ng-container [ngTemplateOutlet]="links" />
+        }
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="preview" [class.expanded]="expanded()">
+    <div class="caption">
+      <h3 [id]="'project-title-' + index()">{{ item.title }}</h3>
+      <p [id]="'project-summary-' + index()">{{ item.summary }}</p>
+      <ng-container [ngTemplateOutlet]="toggleButton" />
+    </div>
+    <div class="media">
+      <div class="illustration"
+        [style.--panel-colors]="item.panelColors?.join(', ')"
+        [style.--panel-tone]="item.panelColors?.at(-1)">
+        <app-project-artwork class="poster" [class.revealed]="expanded()" [class.blend]="item.panelColors"
+          [project]="item" [feature]="null" [iconClass]="item.iconClass" />
+        @if (item.tech?.length) {
+          <div class="badges reveal" [attr.inert]="expanded() ? null : ''">
+            <div class="mask">
+              <ng-container [ngTemplateOutlet]="badges" />
+            </div>
+          </div>
+        }
+      </div>
+      <div class="extra reveal" [id]="'project-detail-' + index()" [attr.inert]="expanded() ? null : ''">
+        <div class="mask">
+          <div class="details">
+            @if (item.highlights?.length) {
+              <div class="highlights">
+                @for (highlight of item.highlights; track $index) {
+                  <div>
+                    <h4>{{ highlight.title }}</h4>
+                    <p>{{ highlight.description }}</p>
+                  </div>
+                }
+              </div>
+            }
+            <div class="description">
+              <ng-container [ngTemplateOutlet]="description" />
+            </div>
+            @if (item.github || item.demo) {
+              <div class="links">
+                <ng-container [ngTemplateOutlet]="links" />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<ng-template #toggleButton>
+  <button
+    #trigger
+    type="button"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="'project-detail-' + index()"
+    [attr.aria-labelledby]="'project-action-' + index() + ' project-title-' + index()"
+    [attr.aria-describedby]="item.feature && expanded() ? null : 'project-summary-' + index()"
+    (click)="toggle()">
+    <span [id]="'project-action-' + index()">{{ expanded() ? labels().closeLabel : labels().detailsLabel }}</span>
+    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+  </button>
+</ng-template>
+
+<ng-template #badges>
+  @if (item.tech?.length) {
+    <ul class="stack">
+      @for (technology of item.tech; track $index) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+  }
+</ng-template>
+
+<ng-template #description>
+  <p>{{ item.description }}</p>
+  @if (item.steps?.length) {
+    <ol>
+      @for (step of item.steps; track $index) {
+        <li>
+          <strong>{{ step.title }}</strong>
+          <p>{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  }
+</ng-template>
+
+<ng-template #links>
+  @if (item.github) {
+    <a [href]="item.github" target="_blank" rel="noopener noreferrer">
+      {{ labels().sourceLabel }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+  }
+  @if (item.demo) {
+    <a [href]="item.demo" target="_blank" rel="noopener noreferrer">
+      {{ labels().demoLabel }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+  }
+</ng-template>

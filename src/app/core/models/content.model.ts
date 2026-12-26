@@ -91,14 +91,24 @@ export interface ExperienceContent {
   jobs: JobItem[];
 }
 
+export interface ProjectDetail {
+  title: string;
+  description: string;
+}
+
 export interface ProjectItem {
   id: number | string;
   title: string;
   categories?: string[];
   summary: string;
   description: string;
+  steps?: ProjectDetail[];
+  overview?: string;
+  features?: string;
+  panelColors?: string[];
   tech?: string[];
   image?: string;
+  featuredImage?: string;
   icon?: string;
   iconStyle?: IconStyle;
   accent?: string;
@@ -106,15 +116,25 @@ export interface ProjectItem {
   demo?: string;
 }
 
+export interface ProjectFeature {
+  id: ProjectItem['id'];
+  label: string;
+  tilt?: boolean;
+}
+
 export interface ProjectsContent {
   sectionLabel: string;
   filtersLabel: string;
   allLabel: string;
   emptyLabel: string;
+  detailsLabel: string;
   closeLabel: string;
+  overviewLabel?: string;
+  featuresLabel?: string;
   sourceLabel: string;
   demoLabel: string;
   fallbackIcon: string;
+  featured?: ProjectFeature;
   items: ProjectItem[];
 }
 

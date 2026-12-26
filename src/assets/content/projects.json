@@ -3,10 +3,18 @@
   "filtersLabel": "Filter projects by technology",
   "allLabel": "All",
   "emptyLabel": "New projects are on the way.",
-  "closeLabel": "Close project details",
+  "detailsLabel": "View details",
+  "closeLabel": "Show less",
+  "overviewLabel": "Overview",
+  "featuresLabel": "Key features",
   "sourceLabel": "View source",
   "demoLabel": "Live demo",
   "fallbackIcon": "code",
+  "featured": {
+    "id": "chess",
+    "label": "Featured project",
+    "tilt": true
+  },
   "items": [
     {
       "id": "cli-tools",
@@ -14,6 +22,9 @@
       "categories": ["C# / .NET"],
       "summary": "A modular command line for chaining internal tools into repeatable workflows.",
       "description": "I built a C# framework so our team could combine small command-line tools without starting a new project for each workflow. Developers can plug in a new command, customize how it runs and chain it with existing commands.",
+      "overview": "I built a C# framework that lets our team reuse command-line tools across workflows.",
+      "features": "Developers can add commands, configure them and chain them in any order.",
+      "panelColors": ["#9484ef", "#806ee4", "#6651cd", "#4939a9"],
       "image": "assets/images/projects/terminal.webp",
       "icon": "terminal",
       "tech": ["C#", ".NET", "CLI"]
@@ -23,8 +34,14 @@
       "title": "Chess Game Engine",
       "categories": ["Angular"],
       "summary": "A responsive chessboard backed by a C# engine that validates every move.",
-      "description": "I split the game between an Angular board and a C# engine. The engine generates possible moves, checks which moves are legal and maintains the state of the game. The board renders that state and handles player input.",
+      "description": "I split the game into three steps so the interface and the chess rules can evolve independently.",
+      "steps": [
+        { "title": "Pick a move", "description": "Angular captures the player’s selection." },
+        { "title": "Check the rules", "description": "C# generates legal moves for the position." },
+        { "title": "Update the board", "description": "The engine updates the game state and Angular renders it." }
+      ],
       "image": "assets/images/projects/chess.webp",
+      "featuredImage": "assets/images/projects/chess-feature.svg",
       "icon": "chess-knight",
       "tech": ["C#", "Angular", "TypeScript"],
       "github": "https://github.com/ahmadradwan0/Chess-Game"
@@ -35,6 +52,9 @@
       "categories": ["C# / .NET"],
       "summary": "An automated workflow for installing, updating and verifying applications.",
       "description": "I built a tool that uses OneDrive to coordinate application installs, removals, updates and file hashing. The application team adopted it to cut down on manual steps when onboarding new software.",
+      "overview": "Our application team adopted my OneDrive tool to speed up software onboarding.",
+      "features": "The tool installs, updates and removes apps. It also hashes files for verification.",
+      "panelColors": ["#d7eeff", "#afd7f8", "#92c7f2", "#528fd2"],
       "image": "assets/images/projects/cloud.webp",
       "icon": "cloud",
       "tech": ["C#", "PowerShell", "OneDrive API"]

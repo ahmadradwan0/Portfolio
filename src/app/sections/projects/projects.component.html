@@ -18,65 +18,15 @@
       }
     </header>
 
-    <div id="project-list" class="layout-grid">
+    <div id="project-list" class="layout-grid" [class.paired]="showPair()">
       @for (project of filteredItems(); track project.id) {
-        <article class="project-card">
-          <div class="cover" aria-hidden="true" [style.--project-accent]="project.accent">
-            @if (project.image(); as image) {
-              <img [src]="image" alt="" loading="lazy" (error)="project.image.set(undefined)">
-            } @else {
-              <i [class]="project.iconClass"></i>
-            }
-          </div>
-          <h3>
-            <button
-              #trigger
-              type="button"
-              class="project-trigger"
-              aria-haspopup="dialog"
-              [attr.aria-describedby]="'project-summary-' + $index"
-              (click)="details.showModal()">
-              {{ project.title }}
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          </h3>
-          <p class="summary" [id]="'project-summary-' + $index">{{ project.summary }}</p>
-
-          <dialog
-            #details
-            closedby="any"
-            [attr.aria-labelledby]="'project-detail-' + $index"
-            (close)="trigger.focus({ preventScroll: true })">
-            <header class="detail-header">
-              <h3 [id]="'project-detail-' + $index">{{ project.title }}</h3>
-              <button type="button" class="icon-button" [attr.aria-label]="data().closeLabel"
-                      (click)="details.close()">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </header>
-            <p class="body-copy">{{ project.description }}</p>
-            @if (project.tech.length) {
-              <ul class="stack">
-                @for (technology of project.tech; track $index) {
-                  <li>{{ technology }}</li>
-                }
-              </ul>
-            }
-            @if (project.github || project.demo) {
-              <div class="project-links">
-                @if (project.github) {
-                  <a class="button button-secondary" [href]="project.github" target="_blank" rel="noopener noreferrer">
-                    {{ data().sourceLabel }}
-                  </a>
-                }
-                @if (project.demo) {
-                  <a class="button button-primary" [href]="project.demo" target="_blank" rel="noopener noreferrer">
-                    {{ data().demoLabel }}
-                  </a>
-                }
-              </div>
-            }
-          </dialog>
+        <article
+          app-project-card
+          [class]="project.feature ? 'featured' : 'project-card'"
+          [project]="project"
+          [labels]="data()"
+          [index]="$index"
+          [filterKey]="activeFilter()?.key">
         </article>
       } @empty {
         <p class="body-copy empty">{{ data().emptyLabel }}</p>
