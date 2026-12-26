@@ -1,9 +1,16 @@
 {
+  "label": "Main navigation",
+  "skipLabel": "Skip to content",
+  "openLabel": "Open menu",
+  "closeLabel": "Close menu",
+  "lightLabel": "Switch to light mode",
+  "darkLabel": "Switch to dark mode",
+  "topLabel": "Back to top",
   "items": [
-    { "id": "main",     "icon": "house",     "label": "Home" },
-    { "id": "projects", "icon": "code",      "label": "Projects" },
-    { "id": "about",    "icon": "user",      "label": "About" },
-    { "id": "work",     "icon": "briefcase", "label": "Experience" },
-    { "id": "contact",  "icon": "envelope",  "label": "Contact" }
+    { "id": "main", "label": "Home" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "about", "label": "About" },
+    { "id": "work", "label": "Experience" },
+    { "id": "contact", "label": "Contact" }
   ]
 }

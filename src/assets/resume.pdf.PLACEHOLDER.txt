@@ -1,2 +1,2 @@
-Drop your actual resume PDF here and name it "resume.pdf".
-The Download CV button in the hero reads this path from profile.json.
+Place the PDF at src/assets/resume.pdf and set resumePath in profile.json to "assets/resume.pdf".
+Leave resumePath empty to hide the footer download.

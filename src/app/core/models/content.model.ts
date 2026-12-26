@@ -1,70 +1,52 @@
-/**
- * Typed shapes for all content JSON files under /assets/content.
- * Every field that maps to text or a link on the site belongs in JSON
- * so content changes never require touching TS/HTML.
- */
+/** Editable content contracts for the JSON files loaded by ContentService. */
+type IconStyle = 'solid' | 'brands' | 'regular';
 
-/* ---------- profile.json ---------- */
 export interface ProfileContent {
-  logo: string;
   name: string;
-  firstName: string;
-  lastName: string;
-  title: string;
   location: string;
   yearsExperience: string;
   email: string;
-  phone: string;
-  photo: string;
-  aboutPhoto: string;
-  resumePath: string;
+  logo: string;
+  copyright?: string;
+  resumePath?: string;
+  resumeLabel: string;
 }
 
-/* ---------- hero.json ---------- */
 export interface HeroCta {
   label: string;
   href: string;
-  download?: boolean;
-}
-
-export interface HeroFloatBadge {
-  title: string;
-  subtitle: string;
-}
-
-export interface HeroStatBadge {
-  value: string;
-  label: string;
 }
 
 export interface HeroContent {
   availabilityBadge: string;
-  typewriterRoles: string[];
+  headlineLine1: string;
+  headlineLine2: string;
   bio: string;
   primaryCta: HeroCta;
   secondaryCta: HeroCta;
-  openToWork: HeroFloatBadge;
-  experienceBadge: HeroStatBadge;
-  scrollHint: string;
+  image: string;
 }
 
-/* ---------- nav.json ---------- */
 export interface NavItem {
   id: string;
-  icon: string;
   label: string;
 }
 
 export interface NavContent {
   items: NavItem[];
+  label: string;
+  skipLabel: string;
+  openLabel: string;
+  closeLabel: string;
+  lightLabel: string;
+  darkLabel: string;
+  topLabel: string;
 }
 
-/* ---------- about.json ---------- */
 export interface SkillItem {
   name: string;
   icon: string;
-  iconStyle: 'solid' | 'brands' | 'regular';
-  color: string;
+  iconStyle: IconStyle;
 }
 
 export interface EducationItem {
@@ -75,89 +57,65 @@ export interface EducationItem {
 
 export interface CertificationItem {
   title: string;
-  icon?: string;
-  iconStyle?: 'solid' | 'brands' | 'regular';
-  iconColor?: string;
   status: string;
-  progress?: number;
-  progressLabel?: string;
-  highlight?: boolean;
 }
 
 export interface AboutContent {
-  sectionNumber: string;
   sectionLabel: string;
-  headlineLine1: string;
-  headlineLine2: string;
   paragraphs: string[];
-  tabs: string[];
+  facts: {
+    field: 'location' | 'yearsExperience';
+    text: string;
+    icon: string;
+    iconStyle: IconStyle;
+  }[];
+  topicsLabel: string;
+  tabs: { key: 'skills' | 'education' | 'certifications'; label: string }[];
   skills: SkillItem[];
   education: EducationItem[];
   certifications: CertificationItem[];
-  statBadge: HeroStatBadge;
 }
 
-/* ---------- experience.json ---------- */
 export interface JobItem {
   title: string;
   company: string;
   location: string;
   period: string;
   type: string;
-  accent: string;
   bullets: string[];
 }
 
 export interface ExperienceContent {
-  sectionNumber: string;
   sectionLabel: string;
-  headlineLine1: string;
-  headlineLine2: string;
+  responsibilitiesLabel: string;
   jobs: JobItem[];
 }
 
-/* ---------- projects.json ---------- */
 export interface ProjectItem {
-  id: number;
+  id: number | string;
   title: string;
-  category: string;
+  categories?: string[];
+  summary: string;
   description: string;
-  image: string;
-  tech: string[];
-  github: string;
-  demo: string;
-  accent: string;
-}
-
-export interface ProjectFilter {
-  key: string;
-  label: string;
+  tech?: string[];
+  image?: string;
+  icon?: string;
+  iconStyle?: IconStyle;
+  accent?: string;
+  github?: string;
+  demo?: string;
 }
 
 export interface ProjectsContent {
-  sectionNumber: string;
   sectionLabel: string;
-  headlineLine1: string;
-  headlineLine2: string;
-  filters: ProjectFilter[];
+  filtersLabel: string;
+  allLabel: string;
+  emptyLabel: string;
+  closeLabel: string;
+  sourceLabel: string;
+  demoLabel: string;
+  fallbackIcon: string;
   items: ProjectItem[];
-  githubCta: {
-    label: string;
-    href: string;
-  };
-}
-
-/* ---------- contact.json ---------- */
-export type ContactAction = 'copy' | 'open' | 'none';
-
-export interface ContactItem {
-  icon: string;
-  iconStyle: 'solid' | 'brands' | 'regular';
-  label: string;
-  value: string;
-  href?: string;
-  action: ContactAction;
-  color: 'accent' | 'accent2' | 'accent3';
 }
 
 export interface ContactFormField {
@@ -170,33 +128,35 @@ export interface ContactFormField {
 }
 
 export interface ContactContent {
-  sectionNumber: string;
   sectionLabel: string;
-  headline: string[];
-  headlineAccentIndex: number;
   description: string;
+  emailLabel: string;
+  copyLabel: string;
+  copiedLabel: string;
+  copyError: string;
   formspreeUrl: string;
   formTitle: string;
   formFields: ContactFormField[];
   submitLabel: string;
-  items: ContactItem[];
-  copiedLabel: string;
+  sendingLabel: string;
+  successMessage: string;
+  sendAnotherLabel: string;
+  sendError: string;
 }
 
-/* ---------- social.json ---------- */
 export interface SocialLink {
   key: string;
   label: string;
   href: string;
   icon: string;
-  iconStyle: 'solid' | 'brands' | 'regular';
+  iconStyle: IconStyle;
+  inHeader?: boolean;
 }
 
 export interface SocialContent {
   links: SocialLink[];
 }
 
-/* ---------- meta.json ---------- */
 export interface MetaContent {
   title: string;
   description: string;

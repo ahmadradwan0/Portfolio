@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.skip {
+  position: absolute;
+  top: .75rem;
+  left: var(--inset);
+  translate: 0 -160%;
+}
+
+.skip:focus {
+  translate: 0;
+}
+
+header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: calc(var(--header-height) - 1px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.brand, .tools, nav, nav a {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: .625rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  font: 800 1.1875rem/1.2 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+.tools {
+  justify-self: end;
+  gap: .25rem;
+  margin-right: -.625rem;
+}
+
+nav {
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+nav a {
+  min-height: 2.75rem;
+  position: relative;
+  font-weight: 530;
+  letter-spacing: -.018em;
+  color: var(--muted);
+  font-size: .9375rem;
+  transition: color var(--fast);
+}
+
+nav a:hover, nav a[aria-current] {
+  color: var(--accent);
+}
+
+nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle svg {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 960px) {
+  .header-inner { grid-template-columns: auto 1fr auto; }
+  nav { justify-self: center; gap: 1.125rem; }
+  .tools { gap: 0; }
+}
+
+@media (max-width: 840px) {
+  .brand { font-size: 1.0625rem; gap: .5rem; }
+  .brand img { width: 1.875rem; }
+  .tools { margin: 0; }
+  .menu-toggle {
+    display: inline-flex;
+    grid-column: 3;
+    grid-row: 1;
+    margin-right: -.625rem;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: .75rem var(--inset) 1.25rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  nav.is-open { display: block; }
+  nav a {
+    font-size: 1rem;
+    min-height: 3.25rem;
+    padding-inline: .875rem;
+    border-radius: var(--radius-sm);
+  }
+  nav a[aria-current] { background: var(--accent-soft); }
+  nav a[aria-current]::after { content: none; }
+}
+
+@media (max-width: 480px) {
+  app-social-links { display: none; }
+}

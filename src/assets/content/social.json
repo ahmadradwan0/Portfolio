@@ -1,25 +1,19 @@
 {
   "links": [
     {
-      "key": "linkedin",
-      "label": "LinkedIn",
-      "href": "TODO: https://www.linkedin.com/in/ahmad-radwan/",
-      "icon": "linkedin-in",
-      "iconStyle": "brands"
+      "key": "github",
+      "label": "GitHub",
+      "href": "https://github.com/ahmadradwan0",
+      "icon": "github",
+      "iconStyle": "brands",
+      "inHeader": true
     },
     {
       "key": "email",
       "label": "Email",
-      "href": "mailto:ahmad@ahmadradwan.dev",
+      "href": "mailto:{email}",
       "icon": "envelope",
-      "iconStyle": "solid"
-    },
-    {
-      "key": "github",
-      "label": "GitHub",
-      "href": "TODO: https://github.com/ahmadradwan",
-      "icon": "github",
-      "iconStyle": "brands"
+      "iconStyle": "regular"
     }
   ]
 }

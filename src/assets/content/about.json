@@ -1,46 +1,39 @@
 {
-  "sectionNumber": "03",
-  "sectionLabel": "About",
-  "headlineLine1": "The person",
-  "headlineLine2": "behind the code",
+  "sectionLabel": "About me",
   "paragraphs": [
-    "I'm a full stack developer focused on enterprise-grade web platforms. My day-to-day is C# / ASP.NET Core on the back end, Angular + TypeScript on the front, SQL Server for data, and everything in between \u2014 APIs, console apps, stored procedures, and internal tooling.",
-    "Currently at ThreatLocker in Orlando, FL, working on a multi-tenant internal security portal that powers computer management, policy enforcement, and audit logging across thousands of organizations. Always building something."
+    "As an application technician at ThreatLocker, I built a OneDrive tool to automate software installs, updates and file hashing. My team adopted it to speed up onboarding.",
+    "Today I build the security tools our teams use to manage computers, enforce policies and review audit logs. I work across the stack, from SQL Server queries and C# APIs to Angular interfaces."
   ],
-  "tabs": ["Skills", "Education", "Certifications"],
+  "facts": [
+    { "field": "location", "text": "{value}", "icon": "location-dot", "iconStyle": "solid" },
+    { "field": "yearsExperience", "text": "{value} years of experience", "icon": "briefcase", "iconStyle": "solid" }
+  ],
+  "topicsLabel": "Professional background",
+  "tabs": [
+    { "key": "skills", "label": "Skills" },
+    { "key": "education", "label": "Education" },
+    { "key": "certifications", "label": "Certifications" }
+  ],
   "skills": [
-    { "name": "C# / .NET",      "icon": "microsoft",    "iconStyle": "brands", "color": "#512BD4" },
-    { "name": "Angular",        "icon": "angular",      "iconStyle": "brands", "color": "#DD0031" },
-    { "name": "TypeScript",     "icon": "code",         "iconStyle": "solid",  "color": "#3178C6" },
-    { "name": "SQL Server",     "icon": "database",     "iconStyle": "solid",  "color": "#CC2927" },
-    { "name": "REST APIs",      "icon": "plug",         "iconStyle": "solid",  "color": "#00d4aa" },
-    { "name": "Elasticsearch",  "icon": "magnifying-glass", "iconStyle": "solid", "color": "#F2AB00" },
-    { "name": "HTML5",          "icon": "html5",        "iconStyle": "brands", "color": "#E34F26" },
-    { "name": "CSS3",           "icon": "css3-alt",     "iconStyle": "brands", "color": "#1572B6" },
-    { "name": "Tailwind CSS",   "icon": "wind",         "iconStyle": "solid",  "color": "#06B6D4" },
-    { "name": "PowerShell",     "icon": "terminal",     "iconStyle": "solid",  "color": "#5391FE" },
-    { "name": "Git / GitHub",   "icon": "github",       "iconStyle": "brands", "color": "#e8f0fe" },
-    { "name": "Linux",          "icon": "linux",        "iconStyle": "brands", "color": "#FCC624" }
+    { "name": "C# / .NET", "icon": "microsoft", "iconStyle": "brands" },
+    { "name": "Angular", "icon": "angular", "iconStyle": "brands" },
+    { "name": "SQL Server", "icon": "database", "iconStyle": "solid" },
+    { "name": "TypeScript", "icon": "code", "iconStyle": "solid" },
+    { "name": "REST APIs", "icon": "plug", "iconStyle": "solid" },
+    { "name": "HTML5", "icon": "html5", "iconStyle": "brands" },
+    { "name": "Elasticsearch", "icon": "magnifying-glass", "iconStyle": "solid" },
+    { "name": "CSS3", "icon": "css3-alt", "iconStyle": "brands" },
+    { "name": "PowerShell", "icon": "terminal", "iconStyle": "solid" },
+    { "name": "Tailwind CSS", "icon": "wind", "iconStyle": "solid" },
+    { "name": "Linux", "icon": "linux", "iconStyle": "brands" },
+    { "name": "Git / GitHub", "icon": "github", "iconStyle": "brands" }
   ],
   "education": [
     {
       "title": "B.Sc. Computer Science",
-      "institution": "Al-Albayt University \u2014 Al Mafraq, Jordan",
-      "period": "2016 \u2014 2021"
+      "institution": "Al-Albayt University, Al Mafraq, Jordan",
+      "period": "2016–2021"
     }
   ],
-  "certifications": [
-    {
-      "title": "ThreatLocker Certified Professional",
-      "icon": "shield-halved",
-      "iconStyle": "solid",
-      "iconColor": "#00d4aa",
-      "status": "TODO: update with actual cert status",
-      "highlight": true
-    }
-  ],
-  "statBadge": {
-    "value": "3+",
-    "label": "Years<br />Experience"
-  }
+  "certifications": []
 }

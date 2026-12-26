@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ContentService } from '../../core/services/content.service';
 import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
@@ -9,9 +10,9 @@ import { ThemeService } from '../../core/services/theme.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeToggleComponent {
+  private readonly nav = inject(ContentService).nav;
   protected readonly theme = inject(ThemeService);
-
-  onToggle(): void {
-    this.theme.toggle();
-  }
+  protected readonly label = computed(() =>
+    this.theme.isDark() ? this.nav()!.lightLabel : this.nav()!.darkLabel,
+  );
 }

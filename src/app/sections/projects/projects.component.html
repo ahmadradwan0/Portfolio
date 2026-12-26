@@ -1,72 +1,86 @@
-<section id="projects" class="projects s-section">
-  <div class="s-inner">
-    <div appScrollReveal>
-      <app-section-header
-        [number]="data().sectionNumber"
-        [label]="data().sectionLabel"
-        accent="accent" />
-
-      <h2 class="heading">
-        {{ data().headlineLine1 }}<br />
-        <span class="heading-dim">{{ data().headlineLine2 }}</span>
-      </h2>
-    </div>
-
-    <!-- Filters -->
-    <div class="filters">
-      @for (f of data().filters; track f.key) {
-        <button
-          type="button"
-          class="filter-btn"
-          [class.is-active]="activeFilter() === f.key"
-          (click)="setFilter(f.key)">
-          {{ f.label }}
-        </button>
+<section id="projects" class="page-section" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="projects-header">
+      <h2 id="projects-title" class="section-title">{{ data().sectionLabel }}</h2>
+      @if (filters().length) {
+        <div class="filter-list" role="group" [attr.aria-label]="data().filtersLabel">
+          @for (filter of filters(); track filter.key) {
+            <button
+              type="button"
+              class="filter-option"
+              aria-controls="project-list"
+              [attr.aria-pressed]="activeFilter() === filter"
+              (click)="activeFilter.set(filter)">
+              {{ filter.label }}
+            </button>
+          }
+        </div>
       }
-    </div>
+    </header>
 
-    <!-- Grid -->
-    <div class="projects-grid">
-      @for (p of filteredItems(); track p.id; let i = $index) {
-        <article
-          class="project-card"
-          appScrollReveal
-          [delay]="i * 100"
-          [style.--card-accent]="p.accent">
-          <div class="card-image">
-            <img [src]="p.image" [alt]="p.title" onerror="this.style.display='none'">
-            <div class="card-gradient"></div>
-            <div class="card-links">
-              <a [href]="p.github" target="_blank" rel="noopener noreferrer" class="card-link">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <a [href]="p.demo" target="_blank" rel="noopener noreferrer" class="card-link">
-                <i class="fa-solid fa-up-right-from-square"></i> Live
-              </a>
-            </div>
+    <div id="project-list" class="layout-grid">
+      @for (project of filteredItems(); track project.id) {
+        <article class="project-card">
+          <div class="cover" aria-hidden="true" [style.--project-accent]="project.accent">
+            @if (project.image(); as image) {
+              <img [src]="image" alt="" loading="lazy" (error)="project.image.set(undefined)">
+            } @else {
+              <i [class]="project.iconClass"></i>
+            }
           </div>
+          <h3>
+            <button
+              #trigger
+              type="button"
+              class="project-trigger"
+              aria-haspopup="dialog"
+              [attr.aria-describedby]="'project-summary-' + $index"
+              (click)="details.showModal()">
+              {{ project.title }}
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </h3>
+          <p class="summary" [id]="'project-summary-' + $index">{{ project.summary }}</p>
 
-          <div class="card-body">
-            <div class="card-title-row">
-              <span class="card-dot"></span>
-              <h3 class="card-title">{{ p.title }}</h3>
-            </div>
-            <p class="card-desc">{{ p.description }}</p>
-            <div class="card-tech">
-              @for (t of p.tech; track t) {
-                <span class="tech-tag">{{ t }}</span>
-              }
-            </div>
-          </div>
+          <dialog
+            #details
+            closedby="any"
+            [attr.aria-labelledby]="'project-detail-' + $index"
+            (close)="trigger.focus({ preventScroll: true })">
+            <header class="detail-header">
+              <h3 [id]="'project-detail-' + $index">{{ project.title }}</h3>
+              <button type="button" class="icon-button" [attr.aria-label]="data().closeLabel"
+                      (click)="details.close()">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </header>
+            <p class="body-copy">{{ project.description }}</p>
+            @if (project.tech.length) {
+              <ul class="stack">
+                @for (technology of project.tech; track $index) {
+                  <li>{{ technology }}</li>
+                }
+              </ul>
+            }
+            @if (project.github || project.demo) {
+              <div class="project-links">
+                @if (project.github) {
+                  <a class="button button-secondary" [href]="project.github" target="_blank" rel="noopener noreferrer">
+                    {{ data().sourceLabel }}
+                  </a>
+                }
+                @if (project.demo) {
+                  <a class="button button-primary" [href]="project.demo" target="_blank" rel="noopener noreferrer">
+                    {{ data().demoLabel }}
+                  </a>
+                }
+              </div>
+            }
+          </dialog>
         </article>
+      } @empty {
+        <p class="body-copy empty">{{ data().emptyLabel }}</p>
       }
-    </div>
-
-    <!-- GitHub CTA -->
-    <div class="github-cta">
-      <a [href]="data().githubCta.href" target="_blank" rel="noopener noreferrer" class="github-btn">
-        <i class="fa-brands fa-github"></i> {{ data().githubCta.label }}
-      </a>
     </div>
   </div>
 </section>

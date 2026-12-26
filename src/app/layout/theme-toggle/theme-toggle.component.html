@@ -1,11 +1,10 @@
-<button
-  type="button"
-  class="theme-toggle"
-  [class.is-dark]="theme.isDark()"
-  [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-  [title]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-  (click)="onToggle()">
-  <i class="fa-solid fa-sun icon icon-sun"></i>
-  <i class="fa-solid fa-moon icon icon-moon"></i>
-  <span class="thumb"></span>
+<button type="button" class="icon-button" [attr.aria-label]="label()" [title]="label()" (click)="theme.toggle()">
+  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+    @if (theme.isDark()) {
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8" />
+    } @else {
+      <path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.2 9.1 9.1 0 1 0 20.9 14.1Z" />
+    }
+  </svg>
 </button>

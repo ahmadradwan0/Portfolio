@@ -1,14 +1,10 @@
 {
-  "logo": "AR",
   "name": "Ahmad Radwan",
-  "firstName": "Ahmad",
-  "lastName": "Radwan",
-  "title": "Full Stack Developer",
   "location": "Orlando, FL",
   "yearsExperience": "3+",
   "email": "ahmad@ahmadradwan.dev",
-  "phone": "407-726-2236",
-  "photo": "assets/images/profile.jpg",
-  "aboutPhoto": "assets/images/about.jpg",
-  "resumePath": "assets/resume.pdf"
+  "logo": "favicon.svg",
+  "copyright": "© {year} {name}",
+  "resumePath": "",
+  "resumeLabel": "Download CV"
 }

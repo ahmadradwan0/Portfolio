@@ -1,104 +1,69 @@
-<section id="about" class="about s-section">
-  <div class="s-inner">
-    <app-section-header
-      [number]="data().sectionNumber"
-      [label]="data().sectionLabel"
-      accent="accent2" />
-
-    <h2 class="heading">
-      {{ data().headlineLine1 }}<br />
-      <span class="heading-dim">{{ data().headlineLine2 }}</span>
-    </h2>
-
-    <div class="about-grid">
-      <!-- LEFT: photo -->
-      <div class="photo-col" appScrollReveal from="left">
-        <div class="photo-ring"></div>
-        <img [src]="profile().aboutPhoto" [alt]="profile().name" class="photo" onerror="this.style.display='none'">
-
-        <div class="stat-badge">
-          <div class="stat-value">{{ data().statBadge.value }}</div>
-          <div class="stat-label" [innerHTML]="data().statBadge.label"></div>
-        </div>
-      </div>
-
-      <!-- RIGHT: content + tabs -->
-      <div class="content-col" appScrollReveal from="right" [delay]="100">
-        @for (p of data().paragraphs; track $index) {
-          <p class="paragraph" [class.paragraph-dim]="$index > 0">{{ p }}</p>
-        }
-
-        <!-- Tabs -->
-        <div class="tabs-strip">
-          <div class="tabs">
-            @for (t of data().tabs; track t) {
-              <button
-                type="button"
-                class="tab"
-                [class.is-active]="activeTab() === t"
-                (click)="setTab(t)">
-                {{ t }}
-              </button>
-            }
-          </div>
-        </div>
-
-        <!-- Tab content -->
-        @switch (activeTab()) {
-          @case ('Skills') {
-            <div class="skills-grid">
-              @for (s of data().skills; track s.name) {
-                <div class="skill">
-                  <div class="skill-icon">
-                    <i
-                      [class]="'fa-' + s.iconStyle + ' fa-' + s.icon"
-                      [style.color]="s.color"></i>
-                  </div>
-                  <span class="skill-name">{{ s.name }}</span>
-                </div>
-              }
-            </div>
+<section id="about" class="page-section" aria-labelledby="about-title">
+  <div class="container layout-grid about-layout">
+    <div class="bio">
+      <h2 id="about-title" class="section-title">{{ data().sectionLabel }}</h2>
+      @for (paragraph of data().paragraphs; track $index) {
+        <p class="body-copy">{{ paragraph }}</p>
+      }
+      @if (facts().length) {
+        <ul class="facts">
+          @for (fact of facts(); track fact.field) {
+            <li>
+              <i [class]="'fa-' + fact.iconStyle + ' fa-' + fact.icon" aria-hidden="true"></i>
+              {{ fact.text }}
+            </li>
           }
-
-          @case ('Education') {
-            <div class="card-list">
-              @for (e of data().education; track e.title) {
-                <div class="info-card">
-                  <div class="card-t">{{ e.title }}</div>
-                  <div class="card-inst">{{ e.institution }}</div>
-                  <div class="card-period">{{ e.period }}</div>
-                </div>
-              }
-            </div>
-          }
-
-          @case ('Certifications') {
-            <div class="card-list">
-              @for (c of data().certifications; track c.title) {
-                <div class="info-card" [class.is-highlight]="c.highlight">
-                  <div class="card-t-row">
-                    @if (c.icon) {
-                      <i
-                        [class]="'fa-' + c.iconStyle + ' fa-' + c.icon"
-                        [style.color]="c.iconColor || 'var(--accent)'"></i>
-                    }
-                    <div class="card-t">{{ c.title }}</div>
-                  </div>
-                  <div class="card-status">{{ c.status }}</div>
-                  @if (c.progress !== undefined) {
-                    <div class="progress-bar">
-                      <div class="progress-fill" [style.width.%]="c.progress"></div>
-                    </div>
-                    @if (c.progressLabel) {
-                      <div class="card-period">{{ c.progressLabel }}</div>
-                    }
-                  }
-                </div>
-              }
-            </div>
-          }
-        }
-      </div>
+        </ul>
+      }
     </div>
+
+    @if (topics().length) {
+      <div class="background">
+        <div class="filter-list" role="group" [attr.aria-label]="data().topicsLabel">
+          @for (topic of topics(); track topic.key) {
+            <button
+              type="button"
+              class="filter-option"
+              aria-controls="about-detail"
+              [attr.aria-pressed]="activeTopic() === topic.key"
+              (click)="activeTopic.set(topic.key)">
+              {{ topic.label }}
+            </button>
+          }
+        </div>
+
+        <div id="about-detail">
+          @switch (activeTopic()) {
+            @case ('skills') {
+              <ul class="skills">
+                @for (skill of data().skills; track skill.name) {
+                  <li>
+                    <i [class]="'fa-' + skill.iconStyle + ' fa-' + skill.icon" aria-hidden="true"></i>
+                    {{ skill.name }}
+                  </li>
+                }
+              </ul>
+            }
+            @case ('education') {
+              @for (item of data().education; track item.title) {
+                <div class="qualification">
+                  <h3>{{ item.title }}</h3>
+                  <p class="body-copy">{{ item.institution }}</p>
+                  <p class="period">{{ item.period }}</p>
+                </div>
+              }
+            }
+            @case ('certifications') {
+              @for (item of data().certifications; track item.title) {
+                <div class="qualification">
+                  <h3>{{ item.title }}</h3>
+                  <p class="body-copy">{{ item.status }}</p>
+                </div>
+              }
+            }
+          }
+        </div>
+      </div>
+    }
   </div>
 </section>

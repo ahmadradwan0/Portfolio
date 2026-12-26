@@ -1,44 +1,21 @@
 {
-  "sectionNumber": "05",
-  "sectionLabel": "Contact",
-  "headline": ["Let's build", "something", "together."],
-  "headlineAccentIndex": 2,
-  "description": "Open to full stack developer roles and interesting engineering problems \u2014 especially anything that touches C# / .NET, Angular, or SQL Server. Orlando, FL or remote. I reply within 24 hours.",
-  "formspreeUrl": "TODO: https://formspree.io/f/YOUR_FORM_ID",
+  "sectionLabel": "Get in touch",
+  "description": "I’m open to full stack developer roles in Orlando or remote. If your team works with .NET, Angular or SQL Server, I’d love to hear what you’re building.",
+  "emailLabel": "Email me",
+  "copyLabel": "Copy email",
+  "copiedLabel": "Copied",
+  "copyError": "Copy failed. Select the email address above and copy it manually.",
+  "formspreeUrl": "",
   "formTitle": "Send a message",
   "formFields": [
-    { "name": "name",    "label": "Name",    "type": "text",     "placeholder": "Your name",                        "half": true },
-    { "name": "email",   "label": "Email",   "type": "email",    "placeholder": "your@email.com",                   "half": true },
-    { "name": "subject", "label": "Subject", "type": "text",     "placeholder": "What's this about?" },
-    { "name": "message", "label": "Message", "type": "textarea", "placeholder": "Tell me about the opportunity...", "rows": 5 }
+    { "name": "name", "label": "Name", "type": "text", "placeholder": "Your name", "half": true },
+    { "name": "email", "label": "Email", "type": "email", "placeholder": "you@example.com", "half": true },
+    { "name": "subject", "label": "Subject", "type": "text", "placeholder": "What’s this about?" },
+    { "name": "message", "label": "Message", "type": "textarea", "placeholder": "Tell me about the opportunity", "rows": 5 }
   ],
-  "submitLabel": "Send Message \u2192",
-  "items": [
-    {
-      "icon": "envelope",
-      "iconStyle": "solid",
-      "label": "Email",
-      "value": "ahmad@ahmadradwan.dev",
-      "action": "copy",
-      "color": "accent"
-    },
-    {
-      "icon": "linkedin-in",
-      "iconStyle": "brands",
-      "label": "LinkedIn",
-      "value": "TODO: linkedin.com/in/ahmad-radwan",
-      "href": "TODO: https://www.linkedin.com/in/ahmad-radwan/",
-      "action": "open",
-      "color": "accent2"
-    },
-    {
-      "icon": "location-dot",
-      "iconStyle": "solid",
-      "label": "Location",
-      "value": "Orlando, FL \u2014 open to remote",
-      "action": "none",
-      "color": "accent3"
-    }
-  ],
-  "copiedLabel": "Copied!"
+  "submitLabel": "Send message",
+  "sendingLabel": "Sending…",
+  "successMessage": "Thanks for reaching out. Your message was sent.",
+  "sendAnotherLabel": "Send another message",
+  "sendError": "Your message could not be sent. Please try again or email me directly."
 }

@@ -1,192 +1,197 @@
-.projects {
-  padding: 120px 0;
-  background: var(--bg2);
+section,
+button {
+  overflow-wrap: anywhere;
 }
 
-.heading {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 54px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  margin-bottom: 48px;
-  line-height: 1.1;
-}
-.heading-dim {
-  color: var(--text3);
-}
-
-/* Filters */
-.filters {
+.projects-header,
+.detail-header {
   display: flex;
-  gap: 8px;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-}
-.filter-btn {
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  background: transparent;
-  color: var(--text3);
-  border: 1px solid var(--border);
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.filter-btn:hover {
-  color: var(--text2);
-}
-.filter-btn.is-active {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-/* Grid */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+.projects-header {
+  margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
 }
 
-/* Card */
+@media (min-width: 961px) and (max-height: 850px) {
+  .page-section { padding-top: 3rem; }
+  .projects-header { margin-bottom: 1.5rem; }
+}
+
+.filter-list {
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-option,
+.project-links .button {
+  max-width: 100%;
+}
+
+#project-list {
+  row-gap: 2rem;
+}
+
+.empty {
+  grid-column: 1 / -1;
+}
+
+/* The shared grid has 12, 8 or 4 tracks depending on the viewport. */
 .project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: border-color 0.3s;
-}
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 40%, transparent);
+  position: relative;
+  grid-column: span 4;
 }
 
-.card-image {
-  position: relative;
-  overflow: hidden;
-  height: 220px;
-  background: var(--surface2);
+/* Align summaries across each row even when a project title wraps. */
+@supports (grid-template-rows: subgrid) {
+  .project-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
 }
-.card-image img {
+
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--project-accent, var(--accent)) 12%, var(--surface));
+  color: var(--project-accent, var(--accent));
+  font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
-  transition: transform 0.5s;
-  display: block;
 }
-.project-card:hover .card-image img {
-  transform: scale(1.05);
+
+.project-trigger {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: left;
+  font: 720 clamp(1.1875rem, 1.65vw, 1.25rem)/1.35 var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  transition: color var(--fast);
 }
-.card-gradient {
+
+.project-trigger::after {
+  content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--card-accent, var(--accent)) 15%, transparent), transparent 60%);
-  pointer-events: none;
 }
 
-.card-links {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: flex;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.project-card:hover .card-links {
-  opacity: 1;
-}
-.card-link {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  text-decoration: none;
-  font-size: 11px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  border: 1px solid var(--border2);
-  letter-spacing: 0.03em;
-}
-
-.card-body {
-  padding: 22px 24px 24px;
-}
-.card-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.card-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--card-accent, var(--accent));
+.project-trigger i {
   flex-shrink: 0;
-  box-shadow: 0 0 8px var(--card-accent, var(--accent));
+  font-size: .9375rem;
+  color: var(--accent);
 }
-.card-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
+
+.project-trigger:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.project-trigger:focus-visible {
+  outline: none;
+}
+
+.project-trigger:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius) var(--radius) var(--radius-sm) var(--radius-sm);
+}
+
+.summary {
+  margin-top: .375rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+dialog {
+  width: min(34rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--text);
-  letter-spacing: -0.02em;
+  box-shadow: var(--shadow);
 }
-.card-desc {
-  font-size: 13px;
-  color: var(--text3);
-  line-height: 1.7;
-  margin-bottom: 18px;
-  font-weight: 400;
+
+dialog::backdrop {
+  background: rgb(8 12 22 / 55%);
 }
-.card-tech {
+
+.detail-header {
+  align-items: flex-start;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.detail-header h3 {
+  align-self: center;
+  font: 750 clamp(1.25rem, 5.5vw, 1.5rem)/1.25 var(--font-display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.detail-header .icon-button {
+  margin-right: -.375rem;
+  font-size: 1.125rem;
+  background: var(--surface-soft);
+}
+
+.detail-header .icon-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stack,
+.project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-}
-.tech-tag {
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-size: 11px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--card-accent, var(--accent));
-  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
-  background: color-mix(in srgb, var(--card-accent, var(--accent)) 8%, transparent);
-  letter-spacing: 0.03em;
+  gap: .625rem;
+  margin-top: 1.5rem;
 }
 
-/* GitHub CTA */
-.github-cta {
-  margin-top: 52px;
-  text-align: center;
-}
-.github-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border2);
-  color: var(--text2);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  transition: border-color 0.2s, color 0.2s;
-}
-.github-btn:hover {
-  border-color: var(--accent);
+.stack li {
+  padding: .25rem .625rem;
+  border-radius: var(--radius-sm);
   color: var(--accent);
+  background: var(--accent-soft);
+  font-size: .875rem;
+  font-weight: 550;
+}
+
+@media (max-width: 760px) {
+  .projects-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-list {
+    flex: auto;
+    justify-content: flex-start;
+  }
 }

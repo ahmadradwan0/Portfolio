@@ -1,0 +1,8 @@
+@for (link of links(); track link.key) {
+  <a [class]="header() ? 'icon-button' : 'social-link'" [href]="link.href"
+     [attr.target]="link.href.startsWith('mailto:') ? null : '_blank'"
+     rel="noopener noreferrer" [attr.aria-label]="link.label" [title]="link.label">
+    <i [class]="'fa-' + link.iconStyle + ' fa-' + link.icon" aria-hidden="true"></i>
+    @if (!header()) { {{ link.label }} }
+  </a>
+}

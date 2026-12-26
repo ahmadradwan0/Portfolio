@@ -1,136 +1,97 @@
-<section id="contact" class="contact s-section">
-  <div class="s-inner">
-    <app-section-header
-      [number]="data().sectionNumber"
-      [label]="data().sectionLabel"
-      accent="accent" />
+<section id="contact" class="page-section" [attr.aria-labelledby]="data() ? 'contact-title' : null">
+  @if (data(); as contact) {
+    <div class="container layout-grid contact-layout" [class.has-form]="formUrl()">
+      <div class="contact-intro">
+        <h2 id="contact-title" class="section-title">{{ contact.sectionLabel }}</h2>
+        <p class="body-copy">{{ contact.description }}</p>
+      </div>
 
-    <div class="contact-grid">
-      <!-- LEFT: headline + contact items -->
-      <div class="contact-left" appScrollReveal>
-        <h2 class="heading">
-          @for (line of data().headline; track $index) {
-            <span
-              class="heading-line"
-              [class.heading-accent]="$index === data().headlineAccentIndex">
-              {{ line }}
-            </span>
-          }
-        </h2>
-
-        <p class="description">{{ data().description }}</p>
-
-        <div class="contact-items">
-          @for (item of data().items; track item.label) {
-            <div class="contact-item">
-              <div
-                class="contact-icon"
-                [style.color]="'var(--' + item.color + ')'"
-                [style.background]="'color-mix(in srgb, var(--' + item.color + ') 12%, transparent)'"
-                [style.borderColor]="'color-mix(in srgb, var(--' + item.color + ') 25%, transparent)'">
-                <i [class]="'fa-' + item.iconStyle + ' fa-' + item.icon"></i>
-              </div>
-              <div class="contact-info">
-                <div class="contact-label">{{ item.label }}</div>
-                <div class="contact-value">{{ item.value }}</div>
-              </div>
-              @if (item.action !== 'none') {
-                <button
-                  type="button"
-                  class="contact-action"
-                  [style.color]="'var(--' + item.color + ')'"
-                  [style.borderColor]="'color-mix(in srgb, var(--' + item.color + ') 30%, transparent)'"
-                  (click)="onItemAction(item)">
-                  @if (item.action === 'copy' && copiedItemKey() === item.label) {
-                    {{ data().copiedLabel }}
-                  } @else if (item.action === 'copy') {
-                    Copy
-                  } @else {
-                    Open
-                  }
-                </button>
-              }
-            </div>
+      @if (email()) {
+        <div class="direct-email">
+          <p class="email-address">{{ email() }}</p>
+          <div class="actions">
+            <a class="button button-primary" [href]="'mailto:' + email()">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              {{ contact.emailLabel }}
+            </a>
+            <button type="button" class="button button-secondary" (click)="copyEmail()">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                @if (copyState() === 'copied') {
+                  <path d="m4 12 5 5L20 6" />
+                } @else {
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+                }
+              </svg>
+              <span aria-live="polite" aria-atomic="true">
+                {{ copyState() === 'copied' ? contact.copiedLabel : contact.copyLabel }}
+              </span>
+            </button>
+          </div>
+          @if (copyState() === 'failed') {
+            <p class="error" role="alert">{{ contact.copyError }}</p>
           }
         </div>
-      </div>
+      }
 
-      <!-- RIGHT: form -->
-      <div class="contact-right" appScrollReveal [delay]="150">
-        <h3 class="form-title">{{ data().formTitle }}</h3>
-
-        @if (submitState() === 'success') {
-          <div class="form-success">
-            <i class="fa-solid fa-circle-check"></i>
-            <div class="success-title">Message sent!</div>
-            <p class="success-msg">Thanks for reaching out &mdash; I'll reply within 24 hours.</p>
-            <button type="button" class="success-btn" (click)="resetForm()">Send another</button>
-          </div>
-        } @else {
-          <form
-            class="contact-form"
-            (submit)="onFormSubmit($event)"
-            novalidate>
-            <div class="form-row">
-              @for (f of data().formFields; track f.name) {
-                @if (f.type !== 'textarea' && f.half) {
-                  <div class="form-field form-field-half">
-                    <label [attr.for]="f.name">{{ f.label }}</label>
-                    <input
-                      [id]="f.name"
-                      [name]="f.name"
-                      [type]="f.type"
-                      [placeholder]="f.placeholder"
-                      required />
-                  </div>
-                }
-              }
-            </div>
-
-            @for (f of data().formFields; track f.name) {
-              @if (f.type !== 'textarea' && !f.half) {
-                <div class="form-field">
-                  <label [attr.for]="f.name">{{ f.label }}</label>
-                  <input
-                    [id]="f.name"
-                    [name]="f.name"
-                    [type]="f.type"
-                    [placeholder]="f.placeholder"
-                    required />
-                </div>
-              } @else if (f.type === 'textarea') {
-                <div class="form-field">
-                  <label [attr.for]="f.name">{{ f.label }}</label>
-                  <textarea
-                    [id]="f.name"
-                    [name]="f.name"
-                    [rows]="f.rows || 5"
-                    [placeholder]="f.placeholder"
-                    required></textarea>
-                </div>
-              }
-            }
-
-            @if (submitState() === 'error') {
-              <div class="form-error">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <span>{{ errorMessage() }}</span>
-              </div>
-            }
-
-            <button
-              type="submit"
-              class="submit-btn"
-              [disabled]="submitState() === 'submitting'">
-              @if (submitState() === 'submitting') {
-                <i class="fa-solid fa-spinner fa-spin"></i>&nbsp;Sending&hellip;
-              } @else {
-                {{ data().submitLabel }}
-              }
+      @if (formUrl()) {
+        <div class="form-panel">
+          <h3 id="message-title">{{ contact.formTitle }}</h3>
+          @if (submitState() === 'success') {
+            <p #focusTarget class="body-copy" role="status" tabindex="-1">{{ contact.successMessage }}</p>
+            <button type="button" class="button button-secondary" (click)="setStateAndFocus('idle')">
+              {{ contact.sendAnotherLabel }}
             </button>
-          </form>
-        }
-      </div>
+          } @else {
+            <form
+              aria-labelledby="message-title"
+              [attr.aria-busy]="submitState() === 'submitting'"
+              (submit)="onFormSubmit($event)">
+              @for (field of contact.formFields; track field.name) {
+                <div class="form-field" [class.half]="field.half">
+                  <label [attr.for]="'contact-' + field.name">{{ field.label }}</label>
+                  @if (field.type === 'textarea') {
+                    <textarea
+                      #focusTarget
+                      [id]="'contact-' + field.name"
+                      [name]="field.name"
+                      [placeholder]="field.placeholder"
+                      [rows]="field.rows || 5"
+                      [readOnly]="submitState() === 'submitting'"
+                      required></textarea>
+                  } @else {
+                    <input
+                      #focusTarget
+                      [id]="'contact-' + field.name"
+                      [name]="field.name"
+                      [type]="field.type"
+                      [attr.autocomplete]="field.type === 'email' ? 'email' : field.name === 'name' ? 'name' : null"
+                      [placeholder]="field.placeholder"
+                      [readOnly]="submitState() === 'submitting'"
+                      required />
+                  }
+                </div>
+              }
+
+              @if (submitState() === 'error') {
+                <p class="error" role="alert">
+                  {{ contact.sendError }}
+                </p>
+              }
+              <button type="submit" class="button button-primary" [disabled]="submitState() === 'submitting'">
+                {{ submitState() === 'submitting' ? contact.sendingLabel : contact.submitLabel }}
+              </button>
+            </form>
+          }
+        </div>
+      }
     </div>
-  </div>
+  } @else {
+    <div class="container">
+      <a class="email-address" [href]="'mailto:' + email()">{{ email() }}</a>
+    </div>
+  }
 </section>

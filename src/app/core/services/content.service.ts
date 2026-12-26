@@ -1,6 +1,9 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, forkJoin, map, tap } from 'rxjs';
+import { Meta } from '@angular/platform-browser';
+import { Observable, catchError, forkJoin, map, of, tap } from 'rxjs';
+import { contentChecks, formEndpoint } from '../models/content-checks';
 import {
   AboutContent,
   ContactContent,
@@ -13,18 +16,11 @@ import {
   SocialContent,
 } from '../models/content.model';
 
-/**
- * Loads all JSON content from /assets/content at app bootstrap.
- * Every section component reads its slice from here via signals.
- *
- * Adding a new content file:
- *   1. Add the interface to content.model.ts
- *   2. Add a signal + a load entry below
- *   3. Inject ContentService in the consumer and read .<name>()
- */
 @Injectable({ providedIn: 'root' })
 export class ContentService {
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
+  private readonly tags = inject(Meta);
   private readonly base = 'assets/content';
 
   readonly profile = signal<ProfileContent | null>(null);
@@ -35,31 +31,35 @@ export class ContentService {
   readonly projects = signal<ProjectsContent | null>(null);
   readonly contact = signal<ContactContent | null>(null);
   readonly social = signal<SocialContent | null>(null);
-  readonly meta = signal<MetaContent | null>(null);
+  readonly email = computed(() => this.profile()?.email?.trim() ?? '');
+  readonly formUrl = computed(() => {
+    const contact = this.contact();
+    return contact ? formEndpoint(contact) : null;
+  });
+  readonly topHref = computed(() => this.hero() ? '#main' : '#content');
 
-  readonly isLoaded = computed(() =>
-    this.profile() !== null &&
-    this.hero() !== null &&
-    this.nav() !== null &&
-    this.about() !== null &&
-    this.experience() !== null &&
-    this.projects() !== null &&
-    this.contact() !== null &&
-    this.social() !== null &&
-    this.meta() !== null,
-  );
+  hasSection(id: string): boolean {
+    switch (id) {
+      case 'main': return !!this.hero();
+      case 'projects': return !!this.projects();
+      case 'about': return !!this.about();
+      case 'work': return !!this.experience()?.jobs.length;
+      case 'contact': return !!this.email() || !!this.formUrl();
+      default: return false;
+    }
+  }
 
   load(): Observable<void> {
     return forkJoin({
-      profile: this.http.get<ProfileContent>(`${this.base}/profile.json`),
-      hero: this.http.get<HeroContent>(`${this.base}/hero.json`),
-      nav: this.http.get<NavContent>(`${this.base}/nav.json`),
-      about: this.http.get<AboutContent>(`${this.base}/about.json`),
-      experience: this.http.get<ExperienceContent>(`${this.base}/experience.json`),
-      projects: this.http.get<ProjectsContent>(`${this.base}/projects.json`),
-      contact: this.http.get<ContactContent>(`${this.base}/contact.json`),
-      social: this.http.get<SocialContent>(`${this.base}/social.json`),
-      meta: this.http.get<MetaContent>(`${this.base}/meta.json`),
+      profile: this.read('profile', contentChecks.profile),
+      hero: this.read('hero', contentChecks.hero),
+      nav: this.read('nav', contentChecks.nav),
+      about: this.read('about', contentChecks.about),
+      experience: this.read('experience', contentChecks.experience),
+      projects: this.read('projects', contentChecks.projects),
+      contact: this.read('contact', contentChecks.contact),
+      social: this.read('social', contentChecks.social),
+      meta: this.read('meta', contentChecks.meta),
     }).pipe(
       tap(data => {
         this.profile.set(data.profile);
@@ -70,9 +70,49 @@ export class ContentService {
         this.projects.set(data.projects);
         this.contact.set(data.contact);
         this.social.set(data.social);
-        this.meta.set(data.meta);
+        if (data.meta) this.applyMetadata(data.meta);
       }),
       map(() => void 0),
     );
+  }
+
+  // Catch errors per file so forkJoin still delivers the other sections.
+  private read<T>(name: string, valid: (data: T) => boolean): Observable<T | null> {
+    const path = `${this.base}/${name}.json`;
+    return this.http.get<T>(path, { timeout: 10_000 }).pipe(
+      map(data => {
+        if (!data || !valid(data)) throw new Error('Invalid content structure');
+        return data;
+      }),
+      catchError(error => {
+        console.warn(`Skipping ${path}`, error);
+        return of(null);
+      }),
+    );
+  }
+
+  private applyMetadata({ title, description, url, ogImage }: MetaContent): void {
+    this.document.title = title;
+    this.tags.updateTag({ name: 'description', content: description });
+    this.tags.updateTag({ property: 'og:title', content: title });
+    this.tags.updateTag({ property: 'og:description', content: description });
+
+    // A bad URL in an edited content file should not stop the page from loading.
+    let canonical: URL;
+    let image: URL;
+    try {
+      canonical = new URL(url);
+      image = new URL(ogImage, canonical);
+    } catch {
+      return;
+    }
+
+    this.tags.updateTag({ property: 'og:url', content: canonical.href });
+    this.tags.updateTag({ property: 'og:image', content: image.href });
+    const head = this.document.head;
+    const link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? this.document.createElement('link');
+    link.rel = 'canonical';
+    link.href = canonical.href;
+    if (!link.isConnected) head.append(link);
   }
 }

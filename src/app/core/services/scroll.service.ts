@@ -1,60 +1,59 @@
-import { Injectable, NgZone, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, NgZone, inject, signal } from '@angular/core';
 
-/**
- * Tracks the currently-visible section and provides smooth jumps.
- * Sections register themselves on init; the service attaches a
- * single passive scroll listener (outside the Angular zone so we
- * don't trigger change detection on every pixel).
- */
-@Injectable({ providedIn: 'root' })
+/** Keep native fragment navigation, including browser history, in sync with the header. */
+@Injectable()
 export class ScrollService {
   private readonly zone = inject(NgZone);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly activeSection = signal('');
 
-  readonly activeSection = signal<string>('');
+  observe(): void {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    if (!sections.length) return;
 
-  private sectionIds: string[] = [];
-  private scrollHandler?: () => void;
-  private readonly offset = 200;
+    const fragment = () => sections.find(section => '#' + section.id === location.hash);
+    const update = (): void => {
+      const root = document.documentElement;
+      const atEnd = window.scrollY + root.clientHeight >= root.scrollHeight - 2;
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const threshold = Math.max(offset + 2, Math.min(200, root.clientHeight * .35));
+      let active = sections[0];
 
-  registerSections(ids: string[]): void {
-    this.sectionIds = ids;
-    if (ids.length === 0) {
-      return;
-    }
-    this.activeSection.set(ids[0]);
-    this.updateActive();
+      if (atEnd) {
+        // Several anchors can land at the same scroll limit on a tall screen.
+        const target = fragment();
+        if (target && target.getBoundingClientRect().top >= offset - 2) {
+          active = target;
+        } else if (window.scrollY > 0) {
+          active = sections[sections.length - 1];
+        }
+      } else {
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top > threshold) break;
+          active = section;
+        }
+      }
+      if (active.id !== this.activeSection()) {
+        this.zone.run(() => this.activeSection.set(active.id));
+      }
+    };
 
     this.zone.runOutsideAngular(() => {
-      this.scrollHandler = () => this.updateActive();
-      window.addEventListener('scroll', this.scrollHandler, { passive: true });
+      const resize = new ResizeObserver(update);
+      sections.forEach(section => resize.observe(section));
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('hashchange', update);
+      this.destroyRef.onDestroy(() => {
+        resize.disconnect();
+        window.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
+        window.removeEventListener('hashchange', update);
+      });
+
+      // Content is inserted after the initial network requests finish.
+      fragment()?.scrollIntoView({ behavior: 'instant' });
+      update();
     });
-  }
-
-  destroy(): void {
-    if (this.scrollHandler) {
-      window.removeEventListener('scroll', this.scrollHandler);
-      this.scrollHandler = undefined;
-    }
-  }
-
-  scrollTo(id: string): void {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  private updateActive(): void {
-    const position = window.scrollY + this.offset;
-    for (let i = this.sectionIds.length - 1; i >= 0; i--) {
-      const id = this.sectionIds[i];
-      const el = document.getElementById(id);
-      if (el && position >= el.offsetTop) {
-        if (this.activeSection() !== id) {
-          this.zone.run(() => this.activeSection.set(id));
-        }
-        return;
-      }
-    }
   }
 }
