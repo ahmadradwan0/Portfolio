@@ -1,5 +1,21 @@
 {
   "sectionLabel": "About me",
+  "jsonView": {
+    "switchLabel": "Biography format",
+    "bioLabel": "Bio",
+    "jsonLabel": "JSON",
+    "fileName": "about-me.json",
+    "fields": {
+      "name": "{name}",
+      "role": "{role}",
+      "focus": [
+        "Endpoint security",
+        "Developer tools",
+        "Infrastructure automation"
+      ],
+      "location": "{location}"
+    }
+  },
   "paragraphs": [
     "I develop software for the teams responsible for securing endpoints. At ThreatLocker, I work on the tools they use to manage devices, enforce application policies and trace activity when something looks wrong.",
     "Outside work, I run a Proxmox lab. I use a dashboard to spot problems across machines and a command-line tool to investigate individual hosts. Both interfaces share the same C# services."

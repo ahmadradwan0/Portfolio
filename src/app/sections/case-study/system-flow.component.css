@@ -76,7 +76,7 @@ button {
   text-wrap: balance;
   outline-offset: -3px;
   border-radius: var(--radius-sm);
-  transition: color var(--fast);
+  transition: color var(--fast), opacity var(--fast);
 }
 
 button:is(:hover, :focus-visible, [aria-pressed="true"]) {
@@ -96,7 +96,7 @@ button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   stroke-width: 1.8;
 }
 
-.cap { fill: var(--surface); }
+.cap { fill: var(--surface); transition: fill var(--fast); }
 
 .chip i {
   position: absolute;
@@ -104,21 +104,26 @@ button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   top: 32.5%;
   transform: translate(-50%, -50%);
   font-size: max(.875rem, var(--size) * .185);
+  transition: color var(--fast);
 }
 
 [aria-pressed="true"] .cap { fill: var(--action); }
 [aria-pressed="true"] i { color: white; }
 
-[aria-pressed="true"]::after {
+button::after {
   content: '';
   position: absolute;
   bottom: 0;
   width: 3rem;
   height: 3px;
   background: currentColor;
+  opacity: 0;
+  transform: scaleX(.5);
+  transition: opacity var(--fast), transform var(--motion-swap) var(--motion-ease);
 }
 
-/* All details occupy the same cell so the longest one sets the height. */
+button[aria-pressed="true"]::after { opacity: 1; transform: none; }
+
 .readout {
   display: grid;
   border-top: 1px solid var(--border);
@@ -126,14 +131,11 @@ button:is(:hover, :focus-visible, [aria-pressed="true"]) {
 }
 
 .detail {
-  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: 1fr 3fr;
   align-items: center;
   gap: var(--gutter);
 }
-
-.detail[aria-hidden="true"] { visibility: hidden; }
 
 h3 {
   font: 750 1.25rem/1.3 var(--font-display);
@@ -156,7 +158,7 @@ h3 {
     text-align: left;
   }
 
-  [aria-pressed="true"]::after { display: none; }
+  button::after { display: none; }
 
   .wires {
     top: 50%;

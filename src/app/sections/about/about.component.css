@@ -6,8 +6,57 @@
   grid-column: 7 / -1;
 }
 
-.bio .section-title {
+.bio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
   margin-bottom: 1.5rem;
+}
+
+.bio-switch {
+  display: inline-flex;
+  gap: .1875rem;
+  padding: .1875rem;
+  border-radius: var(--radius-sm);
+  background: light-dark(#eaf0f9, #1c2637);
+}
+
+.bio-switch .filter-option {
+  gap: .3125rem;
+  min-width: 2.875rem;
+  min-height: 2.375rem;
+  padding: .375rem .75rem;
+  border: 0;
+  border-radius: .4375rem;
+  background: transparent;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.bio-switch .filter-option:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--accent);
+}
+
+.bio-switch .filter-option[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 3px light-dark(#12326125, #02070f60);
+}
+
+.bio-switch .filter-option:focus-visible {
+  position: relative;
+  outline-offset: 1px;
+}
+
+.braces {
+  font: 600 .875rem/1 ui-monospace, monospace;
+  letter-spacing: -.08em;
+}
+
+.bio-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .bio .body-copy + .body-copy {
@@ -100,6 +149,10 @@
 }
 
 @media (max-width: 380px) {
+  .bio-switch .filter-option {
+    padding-inline: .5rem;
+  }
+
   .skills {
     column-gap: 0.5rem;
   }

@@ -104,6 +104,23 @@ details[open] summary svg {
   transform: rotate(180deg);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  summary svg {
+    transition: transform var(--motion-panel) var(--motion-ease);
+  }
+
+  /* Keep the native disclosure visible until its row finishes closing. */
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--motion-panel) var(--motion-ease),
+                content-visibility var(--motion-panel) allow-discrete;
+  }
+
+  details[open]::details-content { grid-template-rows: 1fr; }
+  .contributions { overflow: hidden; }
+}
+
 details ul {
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;

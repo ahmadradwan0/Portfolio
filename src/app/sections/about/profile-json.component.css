@@ -1,0 +1,53 @@
+:host {
+  --editor-line: light-dark(#d4deec, #394962);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--editor-line);
+  border-radius: var(--radius);
+  background: light-dark(#f5f8fe, #162235);
+  color: light-dark(#414f64, #c1c9d6);
+  font: 500 clamp(.8125rem, 1.25vw, .875rem)/1.65 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  background: light-dark(#eaf0f9, #121d2e);
+  border-bottom: 1px solid var(--editor-line);
+  color: light-dark(#51647f, #a9bfdb);
+  font-size: .8125rem;
+}
+
+.file-dots {
+  display: flex;
+  gap: .3125rem;
+  opacity: .72;
+}
+
+.file-dots i {
+  width: .375rem;
+  height: .375rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+pre, code { font: inherit; }
+
+pre {
+  align-self: center;
+  margin: 0;
+  padding: .875rem clamp(.75rem, 1.5vw, 1.25rem);
+  white-space: pre-wrap;
+}
+
+.key { color: light-dark(#164ab3, #85b7ff); }
+.string { color: light-dark(#306719, #c9ed91); }

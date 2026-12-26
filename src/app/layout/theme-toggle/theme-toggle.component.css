@@ -9,3 +9,11 @@ svg {
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
+.sun, .moon {
+  transform-origin: center;
+  transition: opacity var(--fast), transform var(--motion-swap) var(--motion-ease);
+}
+
+svg:not(.dark) .sun { opacity: 0; transform: rotate(-30deg) scale(.65); }
+svg.dark .moon { opacity: 0; transform: rotate(30deg) scale(.65); }

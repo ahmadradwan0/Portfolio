@@ -37,7 +37,7 @@
 
     <div class="readout" [id]="panelId" aria-live="polite" aria-atomic="true">
       @for (stage of stages(); track $index) {
-        <div class="detail" [attr.aria-hidden]="active() !== $index">
+        <div class="detail swap-panel" [attr.aria-hidden]="active() !== $index">
           <h3>{{ stage.title }}</h3>
           <p class="body-copy">{{ stage.detail }}</p>
         </div>

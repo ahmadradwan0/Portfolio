@@ -10,7 +10,7 @@
               class="filter-option"
               aria-controls="project-list"
               [attr.aria-pressed]="activeFilter() === filter"
-              (click)="activeFilter.set(filter)">
+              (click)="swapFilter(list, activeFilter, filter)">
               {{ filter.label }}
             </button>
           }
@@ -18,7 +18,7 @@
       }
     </header>
 
-    <div id="project-list" class="layout-grid" [class.paired]="showPair()">
+    <div #list id="project-list" class="layout-grid" [class.paired]="showPair()">
       @for (project of filteredItems(); track project.id) {
         <article
           app-project-card

@@ -13,12 +13,11 @@
             <div class="copy-control" [class.copied]="copyState() === 'copied'">
               <button type="button" class="icon-button" [attr.aria-label]="contact.copyLabel" (click)="copyEmail()">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  @if (copyState() === 'copied') {
-                    <path d="m4 12 5 5L20 6" />
-                  } @else {
+                  <g>
                     <rect x="8" y="8" width="13" height="13" rx="2" />
                     <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
-                  }
+                  </g>
+                  <path class="check" pathLength="1" d="m4 12 5 5L20 6" />
                 </svg>
               </button>
               <span class="copy-hint" role="status">
@@ -49,17 +48,22 @@
       </div>
 
       @if (formUrl()) {
+        @let sent = submitState() === 'success';
+        @let sending = submitState() === 'submitting';
         <div class="form-panel">
           <h3 id="message-title">{{ contact.formTitle }}</h3>
-          @if (submitState() === 'success') {
-            <p #focusTarget class="body-copy" role="status" tabindex="-1">{{ contact.successMessage }}</p>
-            <button type="button" class="button button-secondary" (click)="setStateAndFocus('idle')">
-              {{ contact.sendAnotherLabel }}
-            </button>
-          } @else {
+          <div class="swap" [attr.inert]="sent ? null : ''">
+            <div>
+              <p #confirmation class="body-copy" role="status" tabindex="-1">{{ contact.successMessage }}</p>
+              <button type="button" class="button button-secondary" (click)="setStateAndFocus('idle')">
+                {{ contact.sendAnotherLabel }}
+              </button>
+            </div>
+          </div>
+          <div class="swap" [attr.inert]="sent ? '' : null">
             <form
               aria-labelledby="message-title"
-              [attr.aria-busy]="submitState() === 'submitting'"
+              [attr.aria-busy]="sending"
               (submit)="onFormSubmit($event)">
               @for (field of contact.formFields; track field.name) {
                 <div class="form-field" [class.half]="field.half">
@@ -71,7 +75,7 @@
                       [name]="field.name"
                       [placeholder]="field.placeholder"
                       [rows]="field.rows || 5"
-                      [readOnly]="submitState() === 'submitting'"
+                      [readOnly]="sending"
                       required></textarea>
                   } @else {
                     <input
@@ -81,22 +85,21 @@
                       [type]="field.type"
                       [attr.autocomplete]="field.type === 'email' ? 'email' : field.name === 'name' ? 'name' : null"
                       [placeholder]="field.placeholder"
-                      [readOnly]="submitState() === 'submitting'"
+                      [readOnly]="sending"
                       required />
                   }
                 </div>
               }
 
-              @if (submitState() === 'error') {
-                <p class="error" role="alert">
-                  {{ contact.sendError }}
-                </p>
-              }
-              <button type="submit" class="button button-primary" [disabled]="submitState() === 'submitting'">
-                {{ submitState() === 'submitting' ? contact.sendingLabel : contact.submitLabel }}
+              <button type="submit" class="button button-primary" [disabled]="sending">
+                <span [attr.aria-hidden]="sending">{{ contact.submitLabel }}</span>
+                <span [attr.aria-hidden]="!sending">{{ contact.sendingLabel }}</span>
               </button>
+              @if (submitState() === 'error') {
+                <p class="error" role="alert">{{ contact.sendError }}</p>
+              }
             </form>
-          }
+          </div>
         </div>
       }
     </div>

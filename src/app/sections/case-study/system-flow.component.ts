@@ -7,7 +7,7 @@ import type { FlowStage } from '../../core/models/case-study.model';
   selector: 'app-system-flow',
   standalone: true,
   templateUrl: './system-flow.component.html',
-  styleUrl: './system-flow.component.css',
+  styleUrls: ['./system-flow.component.css', '../../shared/swap-panel.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SystemFlowComponent {

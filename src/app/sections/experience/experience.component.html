@@ -37,13 +37,15 @@
                   <path d="m5 8 5 5 5-5" />
                 </svg>
               </summary>
-              <ul>
-                @for (bullet of job.bullets; track $index) {
-                  @if (!$first) {
-                    <li>{{ bullet }}</li>
+              <div class="contributions">
+                <ul>
+                  @for (bullet of job.bullets; track $index) {
+                    @if (!$first) {
+                      <li>{{ bullet }}</li>
+                    }
                   }
-                }
-              </ul>
+                </ul>
+              </div>
             </details>
           }
         </div>

@@ -20,7 +20,7 @@ p { margin-top: 1rem; }
   gap: .25rem 1rem;
 }
 .control { font-weight: 600; }
-strong, dl div:last-child dd { color: var(--accent); }
+strong, dl div:last-child dd { color: var(--accent); transition: color var(--fast); }
 input { width: 100%; height: 2.75rem; accent-color: var(--action); cursor: pointer; }
 dl { margin-top: .5rem; gap: 1rem; }
 dt { color: var(--muted); font-size: .875rem; }

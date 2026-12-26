@@ -4,6 +4,7 @@ import { NavigationStart, Router } from '@angular/router';
 import { hasText } from '../../core/models/content-checks';
 import { ProjectDetail } from '../../core/models/content.model';
 import { ContentService } from '../../core/services/content.service';
+import { createPanelSwap } from '../../shared/panel-swap';
 import { ProjectCardComponent } from './project-card.component';
 
 function projectDetails(items?: ProjectDetail[]): ProjectDetail[] {
@@ -81,6 +82,7 @@ export class ProjectsComponent {
     const filters = this.filters();
     return filters.find(filter => filter.key === history.state?.projectCategory) ?? filters.at(0);
   });
+  readonly swapFilter = createPanelSwap();
 
   constructor() {
     // Keep the category and source link with the home scroll position for Back and Forward.

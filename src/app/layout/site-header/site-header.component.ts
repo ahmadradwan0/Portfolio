@@ -1,5 +1,5 @@
 import {
-  ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild,
+  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, signal, viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { hasText } from '../../core/models/content-checks';
@@ -26,6 +26,7 @@ export class SiteHeaderComponent {
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
   private readonly content = inject(ContentService);
   private readonly scroll = inject(ScrollService);
+  private readonly compact = matchMedia('(max-width: 840px)');
 
   readonly nav = computed(() => this.content.nav()!);
   readonly profile = this.content.profile;
@@ -34,7 +35,20 @@ export class SiteHeaderComponent {
     hasText(item?.label) && this.content.hasSection(item.id),
   ));
   readonly activeId = this.scroll.activeSection;
+  readonly mobile = signal(this.compact.matches);
   readonly mobileOpen = signal(false);
+
+  constructor() {
+    const resize = () => {
+      this.mobile.set(this.compact.matches);
+      this.mobileOpen.set(false);
+      if (this.mobile() && this.element.nativeElement.querySelector('nav:focus-within')) {
+        this.toggle().nativeElement.focus({ preventScroll: true });
+      }
+    };
+    this.compact.addEventListener('change', resize);
+    inject(DestroyRef).onDestroy(() => this.compact.removeEventListener('change', resize));
+  }
 
   closeIfOutside(target: EventTarget | null): void {
     if (this.mobileOpen() && target instanceof Node && !this.element.nativeElement.contains(target)) {

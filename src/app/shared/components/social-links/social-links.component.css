@@ -19,4 +19,4 @@
 }
 
 .social-link + .social-link { margin-left: 1.5rem; }
-.social-link:hover { color: var(--accent); }
+.social-link:is(:hover, :focus-visible) { color: var(--accent); }

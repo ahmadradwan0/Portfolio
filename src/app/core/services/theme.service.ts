@@ -1,4 +1,5 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
+import { Injectable, Injector, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { fadePage } from '../page-fade';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -13,6 +14,7 @@ const STORAGE_KEY = 'theme-preference';
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
+  private readonly injector = inject(Injector);
   private readonly _theme = signal<ThemeMode>(this.readInitial());
   readonly theme = computed(() => this._theme());
   readonly isDark = computed(() => this._theme() === 'dark');
@@ -31,7 +33,18 @@ export class ThemeService {
   }
 
   toggle(): void {
-    this._theme.update(t => (t === 'dark' ? 'light' : 'dark'));
+    const change = () => this.set(this.isDark() ? 'light' : 'dark');
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      change();
+      return;
+    }
+
+    const transition = document.startViewTransition(() => {
+      change();
+      // Capture the new palette, icon and any themed project image in the same frame.
+      return new Promise<void>(resolve => afterNextRender(() => resolve(), { injector: this.injector }));
+    });
+    fadePage(transition, 'theme');
   }
 
   set(mode: ThemeMode): void {

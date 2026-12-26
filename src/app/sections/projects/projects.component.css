@@ -28,6 +28,7 @@ button {
 
 #project-list {
   row-gap: 2rem;
+  align-content: start;
 }
 
 article {

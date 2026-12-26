@@ -1,20 +1,44 @@
 <section id="about" class="page-section" aria-labelledby="about-title">
   <div class="container layout-grid about-layout">
     <div class="bio">
-      <h2 id="about-title" class="section-title">{{ data().sectionLabel }}</h2>
-      @for (paragraph of data().paragraphs; track $index) {
-        <p class="body-copy">{{ paragraph }}</p>
-      }
-      @if (facts().length) {
-        <ul class="facts">
-          @for (fact of facts(); track fact.field) {
-            <li>
-              <i [class]="'fa-' + fact.iconStyle + ' fa-' + fact.icon" aria-hidden="true"></i>
-              {{ fact.text }}
-            </li>
+      @let view = jsonView();
+      <div class="bio-header">
+        <h2 id="about-title" class="section-title">{{ data().sectionLabel }}</h2>
+        @if (view) {
+          <div class="bio-switch" role="group" [attr.aria-label]="view.switchLabel">
+            <button type="button" class="filter-option" aria-controls="about-profile"
+                    [attr.aria-pressed]="!showJson()" (click)="showJson.set(false)">
+              {{ view.bioLabel }}
+            </button>
+            <button type="button" class="filter-option" aria-controls="about-profile"
+                    [attr.aria-pressed]="showJson()" (click)="showJson.set(true)">
+              <span class="braces" aria-hidden="true">&#123;&#125;</span>{{ view.jsonLabel }}
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="bio-views" id="about-profile" aria-live="polite">
+        <div class="bio-copy swap-panel" [attr.aria-hidden]="!!view && showJson()">
+          @for (paragraph of data().paragraphs; track $index) {
+            <p class="body-copy">{{ paragraph }}</p>
           }
-        </ul>
-      }
+          @if (facts().length) {
+            <ul class="facts">
+              @for (fact of facts(); track fact.field) {
+                <li>
+                  <i [class]="'fa-' + fact.iconStyle + ' fa-' + fact.icon" aria-hidden="true"></i>
+                  {{ fact.text }}
+                </li>
+              }
+            </ul>
+          }
+        </div>
+        @if (view) {
+          <app-profile-json class="swap-panel" [attr.aria-hidden]="!showJson()"
+                            [fileName]="view.fileName" [fields]="view.fields" />
+        }
+      </div>
     </div>
 
     @if (topics().length) {
@@ -26,13 +50,13 @@
               class="filter-option"
               aria-controls="about-detail"
               [attr.aria-pressed]="activeTopic() === topic.key"
-              (click)="activeTopic.set(topic.key)">
+              (click)="swapTopic(detail, activeTopic, topic.key)">
               {{ topic.label }}
             </button>
           }
         </div>
 
-        <div id="about-detail">
+        <div #detail id="about-detail">
           @switch (activeTopic()) {
             @case ('skills') {
               <ul class="skills">

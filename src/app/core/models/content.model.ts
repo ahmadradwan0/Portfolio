@@ -63,6 +63,13 @@ export interface CertificationItem {
 
 export interface AboutContent {
   sectionLabel: string;
+  jsonView?: {
+    switchLabel: string;
+    bioLabel: string;
+    jsonLabel: string;
+    fileName: string;
+    fields: Record<string, string | string[]>;
+  };
   paragraphs: string[];
   facts: {
     field: 'location' | 'yearsExperience';

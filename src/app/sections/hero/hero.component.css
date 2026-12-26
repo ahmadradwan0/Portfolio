@@ -151,6 +151,9 @@ svg {
 
 @media (prefers-reduced-motion: no-preference) {
   .trace { animation: hero-circuit-sweep 1.22s ease-in-out infinite; }
+  .button-primary svg, .resume i { transition: translate var(--motion-swap) var(--motion-ease); }
+  .button-primary:is(:hover, :focus-visible) svg,
+  .resume:is(:hover, :focus-visible) i { translate: 0 .1875rem; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

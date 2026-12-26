@@ -11,7 +11,7 @@ Edit the JSON files in [src/assets/content](src/assets/content) for copy, links,
 | [nav.json](src/assets/content/nav.json) | Header links, menu, skip link, theme and back-to-top labels. Reorder or remove links in `items`. |
 | [projects.json](src/assets/content/projects.json) | Cards, filters, inline details and fallback icon. |
 | [case-studies.json](src/assets/content/case-studies.json) | Project pages, interactive diagrams, example walkthroughs and technical notes. |
-| [about.json](src/assets/content/about.json) | Paragraphs, facts using `{value}` from the profile, tabs and their lists. |
+| [about.json](src/assets/content/about.json) | Biography, optional JSON view, facts using `{value}` from the profile, tabs and their lists. |
 | [experience.json](src/assets/content/experience.json) | Roles, dates and contributions. The first bullet is visible initially. Extra bullets expand. A blank `period` hides the date. To link a related public example, provide `sample.label` and an HTTPS `sample.href`. |
 | [contact.json](src/assets/content/contact.json) | Email and copy labels, Formspree endpoint, fields and feedback. |
 | [social.json](src/assets/content/social.json) | Links appear in the footer by default. Set `inContact` to `true` to move a link beside Email me. Set `inHeader` to `true` to also show a header icon. Use HTTPS or `mailto:{email}`. |
@@ -50,6 +50,7 @@ Omit `motion` for ordinary images. In `hero.json`, `"motion": "circuit"` makes t
 ## Section keys and optional details
 
 - Navigation IDs are `main` (hero), `projects`, `work` (experience), `about` and `contact`. Use a leading `#` only in links such as `#work`. Reordering the menu keeps the page sections in place.
+- About opens in Bio. Edit `jsonView` in `about.json` to change the switch labels, displayed filename and fields. Each field accepts text or a list of strings. Use `{name}` or `{location}` as a field value to pull from the profile, or `{role}` for the hero headline. Remove `jsonView` to show only the biography.
 - About tab keys are `skills`, `education` and `certifications`. Leave an unused list as `[]`. Unknown keys, unlabeled tabs and empty topics stay hidden. An empty `jobs` array hides Experience.
 - Leave `resumePath` empty until the PDF exists. Place the final PDF at `src/assets/resume.pdf`, then set `resumePath` in `profile.json` to `assets/resume.pdf` to show downloads in the hero and footer.
 - Leave `formspreeUrl` empty to hide the form. To enable it, supply `https://formspree.io/f/<form-id>` and labeled fields of type `text`, `email` or `textarea`. Keep `profile.json` → `email` current for the direct link.

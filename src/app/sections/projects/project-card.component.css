@@ -51,6 +51,7 @@ a:is(:hover, :focus-visible), button:is(:hover, :focus-visible) span {
   text-underline-offset: .25em;
 }
 
+.feature button i { transition: transform var(--motion-panel) var(--motion-ease); }
 button[aria-expanded="true"] i { transform: rotate(180deg); }
 
 .feature {

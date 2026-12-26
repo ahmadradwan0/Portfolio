@@ -1,18 +1,49 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { hasText } from '../../core/models/content-checks';
 import { ContentService } from '../../core/services/content.service';
+import { createPanelSwap } from '../../shared/panel-swap';
+import { ProfileJsonComponent } from './profile-json.component';
 
 @Component({
   selector: 'app-about',
   standalone: true,
+  imports: [ProfileJsonComponent],
   templateUrl: './about.component.html',
-  styleUrl: './about.component.css',
+  styleUrls: ['./about.component.css', '../../shared/swap-panel.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutComponent {
   private readonly content = inject(ContentService);
 
   readonly data = computed(() => this.content.about()!);
+  readonly showJson = signal(false);
+  readonly jsonView = computed(() => {
+    const view = this.data().jsonView;
+    if (!view || ![view.switchLabel, view.bioLabel, view.jsonLabel, view.fileName].every(hasText)
+      || !view.fields || typeof view.fields !== 'object' || Array.isArray(view.fields)) return null;
+
+    // Share the public profile and headline without duplicating copy in about.json.
+    const profile = this.content.profile();
+    const hero = this.content.hero();
+    const replacements = new Map([
+      ['{name}', profile?.name ?? ''],
+      ['{location}', profile?.location ?? ''],
+      ['{role}', [hero?.headlineLine1, hero?.headlineLine2].filter(hasText).join(' ').replace(/\.$/, '')],
+    ]);
+    const fields: Record<string, string | string[]> = {};
+    for (const [key, value] of Object.entries(view.fields)) {
+      if (!hasText(key)) continue;
+      if (Array.isArray(value)) {
+        const items = value.filter(hasText);
+        if (items.length) fields[key] = items;
+      } else {
+        const text = replacements.get(value) ?? value;
+        if (hasText(text)) fields[key] = text;
+      }
+    }
+    return Object.keys(fields).length ? { ...view, fields } : null;
+  });
+
   readonly facts = computed(() => {
     const profile = this.content.profile();
     if (!profile) return [];
@@ -40,4 +71,5 @@ export class AboutComponent {
     });
   });
   readonly activeTopic = linkedSignal(() => this.topics()[0]?.key);
+  readonly swapTopic = createPanelSwap();
 }

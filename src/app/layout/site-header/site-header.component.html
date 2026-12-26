@@ -19,10 +19,13 @@
         [attr.aria-expanded]="mobileOpen()"
         (click)="mobileOpen.set(!mobileOpen())">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <path [attr.d]="mobileOpen() ? 'M5 5l14 14M19 5 5 19' : 'M3 6h18M3 12h18M3 18h18'" />
+          <path d="M3 6h18" />
+          <path d="M3 12h18" />
+          <path d="M3 18h18" />
         </svg>
       </button>
-      <nav id="primary-nav" [attr.aria-label]="nav().label" [class.is-open]="mobileOpen()">
+      <nav id="primary-nav" [attr.aria-label]="nav().label" [class.is-open]="mobileOpen()"
+           [attr.inert]="mobile() && !mobileOpen() ? '' : null">
         @for (item of items(); track item.id) {
           <a routerLink="/" [fragment]="item.id"
              [attr.aria-current]="activeId() === item.id ? 'location' : null"

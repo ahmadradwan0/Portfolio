@@ -21,6 +21,7 @@ export class ContactComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly focusTarget = viewChild<ElementRef<HTMLElement>>('focusTarget');
+  private readonly confirmation = viewChild<ElementRef<HTMLElement>>('confirmation');
   private copyTimer?: ReturnType<typeof setTimeout>;
 
   readonly data = this.content.contact;
@@ -49,7 +50,8 @@ export class ContactComponent {
 
   setStateAndFocus(state: 'success' | 'idle'): void {
     this.submitState.set(state);
-    afterNextRender(() => this.focusTarget()?.nativeElement.focus(), { injector: this.injector });
+    const target = state === 'success' ? this.confirmation : this.focusTarget;
+    afterNextRender(() => target()?.nativeElement.focus(), { injector: this.injector });
   }
 
   async onFormSubmit(event: Event): Promise<void> {
@@ -67,6 +69,7 @@ export class ContactComponent {
       });
       if (this.destroyRef.destroyed) return;
       if (response.ok) {
+        form.reset();
         this.setStateAndFocus('success');
       } else {
         this.submitState.set('error');

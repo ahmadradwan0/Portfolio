@@ -23,7 +23,7 @@ a {
   font-weight: 540;
 }
 
-a:hover { color: var(--accent); }
+a:is(:hover, :focus-visible) { color: var(--accent); }
 
 svg {
   fill: none;
@@ -31,6 +31,11 @@ svg {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .to-top svg { transition: translate var(--motion-swap) var(--motion-ease); }
+  .to-top:is(:hover, :focus-visible) svg { translate: 0 -.1875rem; }
 }
 
 @media (max-width: 640px) {

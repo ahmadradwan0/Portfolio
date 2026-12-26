@@ -44,6 +44,16 @@
 
 .copy-control button:focus-visible { color: var(--accent); }
 .copy-control.copied button { color: var(--success); }
+.copy-control g { transition: opacity var(--fast); }
+.copied g { opacity: 0; }
+
+.check {
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 1.25;
+  transition: stroke-dashoffset var(--motion-swap) var(--motion-ease);
+}
+
+.copied .check { stroke-dashoffset: 0; }
 
 .copy-hint {
   position: absolute;
@@ -57,17 +67,20 @@
   font-size: .8125rem;
   line-height: 1.25;
   opacity: 0;
+  translate: 0 .25rem;
+  transition: opacity var(--fast), translate var(--motion-swap) var(--motion-ease);
   pointer-events: none;
 }
 
 .copy-control button:focus-visible + .copy-hint,
 .copy-control.copied .copy-hint {
   opacity: 1;
+  translate: none;
 }
 
 @media (hover: hover) {
   .copy-control:not(.copied) button:hover { color: var(--accent); }
-  .copy-control button:hover + .copy-hint { opacity: 1; }
+  .copy-control button:hover + .copy-hint { opacity: 1; translate: none; }
 }
 
 .actions {
@@ -94,6 +107,11 @@
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--danger);
+  animation: contact-notice var(--motion-swap) var(--motion-ease);
+}
+
+@keyframes contact-notice {
+  from { opacity: 0; translate: 0 .25rem; }
 }
 
 .direct-contact .error {
@@ -122,9 +140,24 @@
   letter-spacing: -0.025em;
 }
 
-.form-panel > .button {
-  margin-top: 1rem;
+.swap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-panel) var(--motion-ease), opacity var(--motion-swap);
 }
+
+.swap[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.swap > * {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: .5rem;
+}
+
+.swap .button-secondary { margin-top: 1rem; }
 
 form {
   display: grid;
@@ -159,6 +192,7 @@ input, textarea {
   color: var(--text);
   font: inherit;
   font-size: 1rem;
+  transition: border-color var(--fast);
 }
 
 input::placeholder, textarea::placeholder {
@@ -176,9 +210,13 @@ textarea {
 }
 
 form .button {
+  display: grid;
   justify-self: start;
   margin-top: 0.5rem;
 }
+
+form .button span { grid-area: 1 / 1; transition: opacity var(--fast); }
+form .button [aria-hidden="true"] { opacity: 0; }
 
 form .button:disabled {
   opacity: 0.7;

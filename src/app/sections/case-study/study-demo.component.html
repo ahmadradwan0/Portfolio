@@ -14,7 +14,7 @@
     </div>
     <div id="demo-step" aria-live="polite" aria-atomic="true">
       @for (item of demo().steps; track $index) {
-        <div class="snapshot" [attr.aria-hidden]="current() !== $index">
+        <div class="snapshot swap-panel" [attr.aria-hidden]="current() !== $index">
           <p class="body-copy">{{ item.description }}</p>
           <dl>
             @for (record of item.records; track $index) {
@@ -28,8 +28,14 @@
       }
     </div>
   </div>
-  @if (image() && !failed()) {
-    <img [src]="image()" [alt]="step().image?.alt" loading="lazy" decoding="async"
-         (error)="failed.set(true)">
+  @if (images()[current()] && !failed().has(current())) {
+    <div class="screens">
+      @for (image of images(); track $index) {
+        @if (image && !failed().has($index)) {
+          <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async"
+               [attr.aria-hidden]="current() !== $index" (error)="hideImage($index)">
+        }
+      }
+    </div>
   }
 </section>

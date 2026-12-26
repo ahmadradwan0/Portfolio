@@ -1,18 +1,23 @@
 import { inject } from '@angular/core';
 import { Router, Scroll, ViewTransitionInfo } from '@angular/router';
 import { filter, takeUntil } from 'rxjs';
+import { fadePage } from './page-fade';
 
 export function transitionStudy({ transition, from, to }: ViewTransitionInfo): void {
   const router = inject(Router);
   const navigation = router.currentNavigation();
   const opening = to.firstChild?.paramMap.get('id');
   const closing = from.firstChild?.paramMap.get('id');
-  if (!navigation || Boolean(opening) === Boolean(closing)) return;
+  if (!navigation || opening === closing || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // On history traversal the home entry identifies the card, in either direction.
   const entry = opening && navigation.trigger === 'popstate' ? navigation.previousNavigation : navigation;
   const linkId = 'study-link-' + (opening ?? closing);
-  if (entry?.extras.state?.['studyCard'] !== linkId || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Next project and primary navigation have no matching title to move.
+  if ((opening && closing) || entry?.extras.state?.['studyCard'] !== linkId) {
+    fadePage(transition, 'route');
+    return;
+  }
 
   // Capture the destination only after its filter, scroll position and focus have been restored.
   const markPage = () => markStudyPage(linkId, transition);
